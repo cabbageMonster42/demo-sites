@@ -4,371 +4,126 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Expert Barbers Traditional — Barber Shop · Dorobanți, Sector 1 | Sector 1, București</title>
-  <meta name="description" content="Expert Barbers Traditional — Barber Shop · Dorobanți, Sector 1 (Str. Hatmanul Arbore nr. 3–5, Sector 1, București). Tel: 0744 305 704." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #100f0d;
-      --surface: #191714;
-      --surface2: #221f1a;
-      --border: #332e25;
-      --text: #f7f3eb;
-      --muted: #b2a898;
-      --accent: #d4af37;
-      --accent-hover: #e5c453;
-      --accent-text: #100f0d;
-      --wa: #16a34a;
-      --radius: 16px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    :root { --bg:#0d0b09; --card:#15120e; --bone:#ede5d8; --muted:#a69b8a; --brass:#cfa752; --line:rgba(207,167,82,0.28); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter', system-ui, sans-serif; background:var(--bg); color:var(--bone); line-height:1.6; }
+    h1,h2,h3,.serif { font-family:'Cormorant Garamond', Georgia, serif; }
+    a { color:inherit; text-decoration:none; }
 
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+    /* Full-bleed magazine cover hero */
+    .cover {
+      position:relative; min-height:84vh; display:grid; place-items:center; text-align:center; padding:48px 22px;
+      background: linear-gradient(180deg, rgba(13,11,9,0.58) 0%, rgba(13,11,9,0.92) 100%), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1400&q=85') center/cover no-repeat;
+      border-bottom: 1px solid var(--line);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.06rem; letter-spacing: -0.02em; }
-    .brand-badge {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: var(--accent); color: var(--accent-text);
-      display: grid; place-items: center; font-weight: 800; font-size: 0.88rem;
-      font-family: 'Playfair Display', Georgia, serif;
+    .cover-frame {
+      max-width:740px; width:100%; border:1px solid var(--line); padding:44px 28px;
+      outline:1px solid rgba(207,167,82,0.12); outline-offset:8px; background:rgba(13,11,9,0.55); backdrop-filter:blur(6px);
     }
-    .nav-links { display: none; gap: 26px; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
-    .nav-links a:hover { color: var(--accent); }
+    .eyebrow { color:var(--brass); font-size:0.76rem; letter-spacing:0.24em; text-transform:uppercase; margin-bottom:14px; display:block; }
+    h1 { font-size:clamp(2.8rem, 7vw, 4.8rem); font-weight:600; line-height:0.98; letter-spacing:0.01em; margin-bottom:16px; }
+    .sub { color:var(--muted); max-width:520px; margin:0 auto 28px; font-size:0.98rem; }
+    .cta { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+    .btn { padding:13px 26px; font-size:0.82rem; letter-spacing:0.14em; text-transform:uppercase; font-weight:600; border:1px solid var(--brass); cursor:pointer; }
+    .btn-brass { background:var(--brass); color:#0d0b09; }
+    .btn-ghost { background:transparent; color:var(--bone); }
 
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 20px; border-radius: 11px; font-weight: 700; font-size: 0.93rem;
-      border: 1px solid transparent; cursor: pointer; transition: transform .12s ease, background .15s ease, border-color .15s ease;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--accent); color: var(--accent-text); }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-wa { background: var(--wa); color: #ffffff; }
-    .btn-wa:hover { background: #15803d; }
-    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
-    .btn-ghost:hover { border-color: var(--accent); }
-    .btn-sm { padding: 9px 14px; font-size: 0.86rem; }
+    .wrap { max-width:860px; margin:0 auto; padding:72px 22px; }
+    .quote { text-align:center; font-size:clamp(1.6rem, 3.6vw, 2.3rem); font-style:italic; color:var(--brass); margin-bottom:64px; line-height:1.3; }
 
-    .hero { padding: 48px 0 56px; }
-    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: rgba(212,175,55,0.12); color: #ebd17d;
-      border: 1px solid rgba(212,175,55,0.34);
-      padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-      margin-bottom: 18px;
-    }
-    h1 {
-      font-size: clamp(2rem, 4.6vw, 3.15rem);
-      line-height: 1.08; letter-spacing: -0.025em; font-weight: 800;
-      margin-bottom: 16px;
-    }
-    .hero-sub { color: var(--muted); font-size: 1.04rem; max-width: 560px; margin-bottom: 26px; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 22px; }
-    .hero-meta { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--muted); }
+    .menu-box { border:1px solid var(--line); background:var(--card); padding:36px 28px; }
+    .menu-box h2 { text-align:center; font-size:2.3rem; margin-bottom:28px; letter-spacing:0.04em; }
+    .m-item { margin-bottom:22px; }
+    .m-item:last-child { margin-bottom:0; }
+    .m-top { display:flex; align-items:baseline; gap:10px; }
+    .m-name { font-family:'Cormorant Garamond', serif; font-size:1.35rem; font-weight:600; }
+    .m-dots { flex:1; border-bottom:1px dotted var(--line); }
+    .m-price { color:var(--brass); font-weight:600; font-size:0.95rem; letter-spacing:0.06em; }
+    .m-desc { color:var(--muted); font-size:0.86rem; margin-top:2px; }
 
-    .hero-media {
-      position: relative; border-radius: 20px; overflow: hidden;
-      border: 1px solid var(--border); background: var(--surface);
-      aspect-ratio: 4 / 3;
-    }
-    .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hero-media::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.72) 100%);
-    }
-    .media-caption {
-      position: absolute; bottom: 16px; left: 16px; right: 16px; z-index: 2;
-      color: #ffffff; font-size: 0.88rem; font-weight: 600;
-      display: flex; align-items: center; gap: 8px;
-    }
-
-    section { padding: 54px 0; border-top: 1px solid var(--border); }
-    .section-head { margin-bottom: 28px; }
-    .section-head h2 { font-size: clamp(1.55rem, 3vw, 2.05rem); letter-spacing: -0.02em; margin-bottom: 8px; }
-    .section-head p { color: var(--muted); max-width: 600px; font-size: 0.97rem; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 24px; transition: border-color .15s ease, transform .15s ease;
-    }
-    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .card-icon {
-      width: 42px; height: 42px; border-radius: 11px;
-      background: rgba(212,175,55,0.12); color: #ebd17d;
-      display: grid; place-items: center; margin-bottom: 16px;
-    }
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.91rem; }
-
-    .split-2 { display: grid; grid-template-columns: 1fr; gap: 24px; }
-    .price-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
-    }
-    .price-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      padding: 16px 20px; border-bottom: 1px solid var(--border); font-size: 0.94rem;
-    }
-    .price-row:last-child { border-bottom: none; }
-    .price-row strong { color: var(--accent); white-space: nowrap; font-weight: 700; }
-
-    .faq-list { display: grid; gap: 10px; }
-    .faq-item {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px;
-    }
-    .faq-item summary {
-      list-style: none; cursor: pointer; font-weight: 700; font-size: 0.95rem;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item p { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
-
-    .booking-wrap {
-      display: grid; grid-template-columns: 1fr; gap: 24px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 26px;
-    }
-    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    label { display: block; font-size: 0.83rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
-    input, select {
-      width: 100%; background: var(--bg); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
-      font-family: inherit; font-size: 0.94rem;
-    }
-    input:focus, select:focus { outline: none; border-color: var(--accent); }
-    .info-list { display: grid; gap: 12px; align-content: start; }
-    .info-item {
-      background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
-    }
-    .info-item small { display: block; color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
-    .info-item strong { font-size: 0.98rem; }
-
-    footer {
-      border-top: 1px solid var(--border); padding: 28px 0 86px;
-      color: var(--muted); font-size: 0.85rem; text-align: center;
-    }
-    .mobile-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-      background: var(--surface); border-top: 1px solid var(--border);
-      padding: 10px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    }
-
-    @media (min-width: 820px) {
-      .nav-links { display: flex; }
-      .hero { padding: 68px 0 72px; }
-      .hero-grid { grid-template-columns: 1.12fr 0.88fr; gap: 44px; }
-      .split-2 { grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-      .booking-wrap { grid-template-columns: 1.15fr 0.85fr; padding: 36px; }
-      .form-grid { grid-template-columns: 1fr 1fr; }
-      .full { grid-column: 1 / -1; }
-      .mobile-bar { display: none; }
-      footer { padding-bottom: 30px; }
-    }
+    .reserve { margin-top:52px; border:1px solid var(--line); padding:32px; display:grid; gap:12px; background:var(--card); }
+    .reserve h2 { font-size:2rem; text-align:center; margin-bottom:8px; }
+    input, select { width:100%; background:var(--bg); color:var(--bone); border:1px solid var(--line); padding:12px 14px; font-family:inherit; font-size:0.92rem; }
+    footer { border-top:1px solid var(--line); padding:28px 20px 80px; text-align:center; color:var(--muted); font-size:0.8rem; letter-spacing:0.08em; }
+    .mob { position:fixed; bottom:0; left:0; right:0; display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); z-index:60; }
+    .mob a { padding:14px; text-align:center; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; }
+    @media (min-width:780px) { .mob { display:none; } footer { padding-bottom:32px; } }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand">
-        <span class="brand-badge">EB</span>
-        <span>Expert Barbers Traditional</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#servicii">Servicii</a>
-        <a href="#preturi">Prețuri</a>
-        <a href="#faq">Întrebări</a>
-        <a href="#programare">Programare</a>
-      </nav>
-      <a class="btn btn-primary btn-sm" href="tel:+40744305704"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span>0744 305 704</span></a>
+  <section class="cover">
+    <div class="cover-frame">
+      <span class="eyebrow">Str. Hatmanul Arbore nr. 3–5, Sector 1, București</span>
+      <h1>Expert Barbers Traditional</h1>
+      <p class="sub">Expert Barbers Traditional pe Str. Hatmanul Arbore — atenție la detalii, produse premium și programare instant direct pe WhatsApp.</p>
+      <div class="cta">
+        <a class="btn btn-brass" href="https://wa.me/40744305704?text=Bun%C4%83%20ziua%21%20A%C8%99%20dori%20o%20programare%20la%20Expert%20Barbers%20Traditional." target="_blank" rel="noopener">Rezervă scaunul pe WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+40744305704">Telefon · 0744 305 704</a>
+      </div>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <section class="hero" style="border-top:none;">
-      <div class="container hero-grid">
-        <div>
-          <div class="pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Str. Hatmanul Arbore nr. 3–5, Sector 1, București</span></div>
-          <h1>Tuns clasic, Skin Fade și aranjat barbă la standard de Dorobanți.</h1>
-          <p class="hero-sub">Expert Barbers Traditional pe Str. Hatmanul Arbore — atenție la detalii, produse premium și programare instant direct pe WhatsApp.</p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="tel:+40744305704"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span>Sună: 0744 305 704</span></a>
-            <a class="btn btn-wa" href="https://wa.me/40744305704?text=Bun%C4%83%20ziua%21%20A%C8%99%20dori%20o%20programare%20la%20Expert%20Barbers%20Traditional." target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span>Programare WhatsApp</span></a>
-            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Strada+Hatmanul+Arbore+3-5+Sector+1+Bucuresti" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Google Maps</span></a>
-          </div>
-          <div class="hero-meta"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <span>Luni – Sâmbătă: 10:00 – 20:00</span></div>
-        </div>
-        <div class="hero-media">
-          <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1000&q=80" alt="Expert Barbers Traditional" loading="eager" />
-          <div class="media-caption"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span>Atenție la detalii · Programare fără aplicații</span></div>
-        </div>
-      </div>
-    </section>
+  <main class="wrap">
+    <div class="quote serif">„O tunsoare bună nu se grăbește. Fiecare linie, contur și detaliu contează.”</div>
 
-    <section id="servicii">
-      <div class="container">
-        <div class="section-head">
-          <h2>Servicii Expert Barbers Traditional</h2>
-          <p>Soluții profesionale în Sector 1, București, executate corect și fără timp pierdut.</p>
+    <div class="menu-box">
+      <h2>Lista de Servicii</h2>
+        <div class="m-item">
+          <div class="m-top">
+            <span class="m-name">Tuns Clasic &amp; Skin Fade</span>
+            <span class="m-dots"></span>
+            <span class="m-price">90 RON</span>
+          </div>
+          <div class="m-desc">Consultanță, tuns precis, spălat &amp; styling</div>
+        </div>        <div class="m-item">
+          <div class="m-top">
+            <span class="m-name">Aranjat &amp; Contur Barbă</span>
+            <span class="m-dots"></span>
+            <span class="m-price">55 RON</span>
+          </div>
+          <div class="m-desc">Brici tradițional, prosop cald, ulei de barbă</div>
+        </div>        <div class="m-item">
+          <div class="m-top">
+            <span class="m-name">Pachet Complet Gentleman</span>
+            <span class="m-dots"></span>
+            <span class="m-price">130 RON</span>
+          </div>
+          <div class="m-desc">Tuns + barbă + prosop cald + masaj capilar</div>
+        </div>        <div class="m-item">
+          <div class="m-top">
+            <span class="m-name">Tuns Junior</span>
+            <span class="m-dots"></span>
+            <span class="m-price">65 RON</span>
+          </div>
+          <div class="m-desc">Tunsoare curată și modernă pentru copii</div>
         </div>
-        <div class="grid">
-          <div class="card">
-            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></div>
-            <h3>Tuns Bărbați &amp; Skin Fade</h3>
-            <p>Tunsori clasice, fade-uri curate și consultanță de stil adaptată fizionomiei tale.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg></div>
-            <h3>Contur &amp; Aranjat Barbă</h3>
-            <p>Modelare barbă cu briciul, prosop cald și uleiuri profesionale de îngrijire.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-            <h3>Pachet Complet Tuns + Barbă</h3>
-            <p>Sesiune completă de grooming: tuns, spălat, styling și aranjat barbă fără grabă.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
-            <h3>Spălat, Masaj &amp; Styling</h3>
-            <p>Produse profesionale de salon pentru un look impecabil toată ziua.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
 
-    <section id="preturi">
-      <div class="container split-2">
-        <div>
-          <div class="section-head" style="margin-bottom:18px;">
-            <h2>Prețuri Orientative</h2>
-            <p>Transparență de la primul contact — tarifele finale se confirmă înainte de începerea lucrării.</p>
-          </div>
-          <div class="price-box">
-          <div class="price-row">
-            <span>Tuns bărbați / Skin Fade + spălat &amp; styling</span>
-            <strong>de la 90 RON</strong>
-          </div>
-          <div class="price-row">
-            <span>Aranjat &amp; contur barbă cu briciul</span>
-            <strong>de la 55 RON</strong>
-          </div>
-          <div class="price-row">
-            <span>Pachet complet Tuns + Barbă + prosop cald</span>
-            <strong>de la 130 RON</strong>
-          </div>
-          <div class="price-row">
-            <span>Tuns copii</span>
-            <strong>de la 65 RON</strong>
-          </div>
-          </div>
-        </div>
-        <div id="faq">
-          <div class="section-head" style="margin-bottom:18px;">
-            <h2>Întrebări Frecvente</h2>
-          </div>
-          <div class="faq-list">
-          <details class="faq-item">
-            <summary><span>Cum mă programez cel mai repede?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
-            <p>Apăsați butonul WhatsApp sau completați formularul de mai jos — confirmăm locul imediat.</p>
-          </details>
-          <details class="faq-item">
-            <summary><span>Cât durează un pachet complet Tuns + Barbă?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
-            <p>Aproximativ 50–60 de minute, incluzând spălatul și aranjatul final.</p>
-          </details>
-          <details class="faq-item">
-            <summary><span>Se poate veni și fără programare?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
-            <p>Dacă avem un scaun liber vă preluăm cu drag, însă programarea pe WhatsApp vă garantează ora dorită.</p>
-          </details>
-          </div>
-        </div>
+    <form id="bForm" class="reserve">
+      <h2>Rezervare Rapidă</h2>
+      <input id="bName" type="text" placeholder="Nume / Name" required />
+      <input id="bWhen" type="text" placeholder="Ex: Astăzi după 17:00" required />
+      <select id="bSrv"><option>Tuns bărbați / Skin Fade</option><option>Aranjat &amp; contur barbă</option><option>Pachet complet Tuns + Barbă</option><option>Tuns copii</option></select>
+      <button type="submit" class="btn btn-brass" style="width:100%;">Rezervă scaunul pe WhatsApp</button>
+      <div style="text-align:center; margin-top:8px; font-size:0.84rem; color:var(--muted);">
+        Str. Hatmanul Arbore nr. 3–5, Sector 1, București · <a href="https://www.google.com/maps/search/?api=1&query=Strada+Hatmanul+Arbore+3-5+Sector+1+Bucuresti" target="_blank" rel="noopener" style="color:var(--brass); text-decoration:underline;">Google Maps</a>
       </div>
-    </section>
-
-    <section id="programare">
-      <div class="container">
-        <div class="booking-wrap">
-          <div>
-            <div class="section-head" style="margin-bottom: 18px;">
-              <h2>Programează-te în 30 de secunde</h2>
-              <p>Completează rapid și se deschide mesajul pregătit direct pe WhatsApp.</p>
-            </div>
-            <form id="waForm" class="form-grid">
-              <div>
-                <label for="nume">Numele tău</label>
-                <input id="nume" type="text" placeholder="Ex: Andrei Popescu" required />
-              </div>
-              <div>
-                <label for="extra">Ziua / ora preferată</label>
-                <input id="extra" type="text" placeholder="Ex: Astăzi după 17:00" required />
-              </div>
-              <div class="full">
-                <label for="serviciu">Serviciu dorit</label>
-                <select id="serviciu">
-                  <option>Tuns bărbați / Skin Fade</option>
-                  <option>Aranjat &amp; contur barbă</option>
-                  <option>Pachet complet Tuns + Barbă</option>
-                  <option>Tuns copii</option>
-                </select>
-              </div>
-              <div class="full">
-                <button type="submit" class="btn btn-wa" style="width: 100%;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span>Trimite cererea pe WhatsApp</span></button>
-              </div>
-            </form>
-          </div>
-          <div id="contact" class="info-list">
-            <div class="info-item">
-              <small>Adresă</small>
-              <strong>Str. Hatmanul Arbore nr. 3–5, Sector 1, București</strong>
-            </div>
-            <div class="info-item">
-              <small>Telefon & WhatsApp</small>
-              <strong><a href="tel:+40744305704">+40 0744 305 704</a></strong>
-            </div>
-            <div class="info-item">
-              <small>Program orientativ</small>
-              <strong>Luni – Sâmbătă: 10:00 – 20:00</strong>
-            </div>
-            <a class="btn btn-ghost btn-sm" style="width:100%;" href="https://www.google.com/maps/search/?api=1&query=Strada+Hatmanul+Arbore+3-5+Sector+1+Bucuresti" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Deschide traseul în Google Maps</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
+    </form>
   </main>
 
-  <footer>
-    <div class="container">
-      Expert Barbers Traditional — Barber Shop · Dorobanți, Sector 1 · Str. Hatmanul Arbore nr. 3–5, Sector 1, București · Tel: 0744 305 704
-    </div>
-  </footer>
-
-  <div class="mobile-bar">
-    <a class="btn btn-primary btn-sm" href="tel:+40744305704"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span>Sună acum</span></a>
-    <a class="btn btn-wa btn-sm" href="https://wa.me/40744305704?text=Bun%C4%83%20ziua%21%20A%C8%99%20dori%20o%20programare%20la%20Expert%20Barbers%20Traditional." target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span>WhatsApp</span></a>
+  <footer>EXPERT BARBERS TRADITIONAL · SECTOR 1, BUCUREȘTI · 0744 305 704</footer>
+  <div class="mob">
+    <a href="tel:+40744305704" style="background:var(--bg); color:var(--bone);">TELEFON</a>
+    <a href="https://wa.me/40744305704?text=Bun%C4%83%20ziua%21%20A%C8%99%20dori%20o%20programare%20la%20Expert%20Barbers%20Traditional." target="_blank" rel="noopener" style="background:var(--brass); color:#0d0b09;">WHATSAPP</a>
   </div>
-
   <script>
-    document.getElementById('waForm').addEventListener('submit', function (e) {
+    document.getElementById('bForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      var nume = document.getElementById('nume').value.trim();
-      var extra = document.getElementById('extra').value.trim();
-      var serviciu = document.getElementById('serviciu').value;
-      var msg = 'Bună ziua! Sunt ' + nume + '. Aș dori o programare la Expert Barbers Traditional pentru: ' + serviciu + ' (' + extra + ').';
+      var msg = 'Bună ziua! Aș dori o programare la Expert Barbers Traditional. ' + document.getElementById('bName').value + ' — ' + document.getElementById('bSrv').value + ' (' + document.getElementById('bWhen').value + ').';
       window.open('https://wa.me/40744305704?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     });
   </script>

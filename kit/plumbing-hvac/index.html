@@ -4,372 +4,130 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ClearFlow Plumbing &amp; HVAC — 24/7 Emergency Plumbing &amp; Heating | Denver, CO</title>
-  <meta name="description" content="ClearFlow Plumbing &amp; HVAC — 24/7 Emergency Plumbing &amp; Heating (2940 Larimer St, Denver, CO). Tel: (303) 555-0172." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface2: #eff6ff;
-      --border: #dbeafe;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0284c7;
-      --accent-hover: #0369a1;
-      --accent-text: #ffffff;
-      --wa: #16a34a;
-      --radius: 16px;
+      --bg: #f4f7fb; --white: #ffffff; --ink: #0c192c; --muted: #4b5e78;
+      --cobalt: #1d4ed8; --orange: #ea580c; --line: #cfdbe9;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      font-family: 'Inter', system-ui, sans-serif; color: var(--ink); line-height: 1.55;
+      background-color: var(--bg);
+      background-image: linear-gradient(to right, rgba(29,78,216,0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(29,78,216,0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
     }
-    h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
 
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.06rem; letter-spacing: -0.02em; }
-    .brand-badge {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: var(--accent); color: var(--accent-text);
-      display: grid; place-items: center; font-weight: 800; font-size: 0.88rem;
-      font-family: 'Space Grotesk', system-ui, sans-serif;
-    }
-    .nav-links { display: none; gap: 26px; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
-    .nav-links a:hover { color: var(--accent); }
+    header { background: var(--ink); color: #fff; border-bottom: 3px solid var(--cobalt); }
+    .nav { height: 66px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; }
+    .nav-tel { background: var(--orange); color: #fff; padding: 8px 14px; font-weight: 700; font-size: 0.84rem; }
 
+    .hero { padding: 54px 0 48px; }
+    .hero-card {
+      background: var(--white); border: 2px solid var(--ink); padding: 34px;
+      box-shadow: 8px 8px 0 var(--cobalt);
+    }
+    .mode-switch { display: inline-flex; border: 2px solid var(--ink); margin-bottom: 22px; }
+    .mbtn {
+      border: none; background: var(--white); color: var(--ink); padding: 10px 16px;
+      font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.78rem; cursor: pointer;
+    }
+    .mbtn.active-em { background: var(--orange); color: #fff; }
+    .mbtn.active-sc { background: var(--cobalt); color: #fff; }
+    h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); line-height: 1.06; letter-spacing: -0.025em; margin-bottom: 14px; max-width: 780px; }
+    .mode-banner {
+      background: #fff7ed; border-left: 4px solid var(--orange); padding: 14px 16px;
+      font-size: 0.94rem; color: var(--ink); margin-bottom: 24px; max-width: 680px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 20px; border-radius: 11px; font-weight: 700; font-size: 0.93rem;
-      border: 1px solid transparent; cursor: pointer; transition: transform .12s ease, background .15s ease, border-color .15s ease;
+      display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px;
+      font-weight: 700; font-size: 0.88rem; border: 2px solid var(--ink); cursor: pointer;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--accent); color: var(--accent-text); }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-wa { background: var(--wa); color: #ffffff; }
-    .btn-wa:hover { background: #15803d; }
-    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
-    .btn-ghost:hover { border-color: var(--accent); }
-    .btn-sm { padding: 9px 14px; font-size: 0.86rem; }
+    .btn-or { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .btn-co { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+    .btn-wh { background: #fff; color: var(--ink); }
 
-    .hero { padding: 48px 0 56px; }
-    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: rgba(2,132,199,0.1); color: #0369a1;
-      border: 1px solid rgba(2,132,199,0.28);
-      padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-      margin-bottom: 18px;
-    }
-    h1 {
-      font-size: clamp(2rem, 4.6vw, 3.15rem);
-      line-height: 1.08; letter-spacing: -0.025em; font-weight: 800;
-      margin-bottom: 16px;
-    }
-    .hero-sub { color: var(--muted); font-size: 1.04rem; max-width: 560px; margin-bottom: 26px; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 22px; }
-    .hero-meta { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--muted); }
+    section { padding: 48px 0; }
+    .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px; }
+    .spec-card { background: var(--white); border: 1.5px solid var(--ink); padding: 22px; }
+    .code { color: var(--cobalt); font-size: 0.78rem; margin-bottom: 8px; }
+    .spec-card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .spec-card p { color: var(--muted); font-size: 0.9rem; }
 
-    .hero-media {
-      position: relative; border-radius: 20px; overflow: hidden;
-      border: 1px solid var(--border); background: var(--surface);
-      aspect-ratio: 4 / 3;
-    }
-    .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hero-media::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.72) 100%);
-    }
-    .media-caption {
-      position: absolute; bottom: 16px; left: 16px; right: 16px; z-index: 2;
-      color: #ffffff; font-size: 0.88rem; font-weight: 600;
-      display: flex; align-items: center; gap: 8px;
-    }
+    .table-box { background: var(--white); border: 2px solid var(--ink); }
+    .trow { display: grid; grid-template-columns: 90px 1fr auto; gap: 14px; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+    .trow:last-child { border-bottom: none; }
+    .tcode { font-size: 0.76rem; color: var(--cobalt); }
+    .tval { color: var(--orange); font-size: 0.92rem; }
 
-    section { padding: 54px 0; border-top: 1px solid var(--border); }
-    .section-head { margin-bottom: 28px; }
-    .section-head h2 { font-size: clamp(1.55rem, 3vw, 2.05rem); letter-spacing: -0.02em; margin-bottom: 8px; }
-    .section-head p { color: var(--muted); max-width: 600px; font-size: 0.97rem; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 24px; transition: border-color .15s ease, transform .15s ease;
-    }
-    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .card-icon {
-      width: 42px; height: 42px; border-radius: 11px;
-      background: rgba(2,132,199,0.1); color: #0369a1;
-      display: grid; place-items: center; margin-bottom: 16px;
-    }
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.91rem; }
-
-    .split-2 { display: grid; grid-template-columns: 1fr; gap: 24px; }
-    .price-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
-    }
-    .price-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      padding: 16px 20px; border-bottom: 1px solid var(--border); font-size: 0.94rem;
-    }
-    .price-row:last-child { border-bottom: none; }
-    .price-row strong { color: var(--accent); white-space: nowrap; font-weight: 700; }
-
-    .faq-list { display: grid; gap: 10px; }
-    .faq-item {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px;
-    }
-    .faq-item summary {
-      list-style: none; cursor: pointer; font-weight: 700; font-size: 0.95rem;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item p { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
-
-    .booking-wrap {
-      display: grid; grid-template-columns: 1fr; gap: 24px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 26px;
-    }
-    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    label { display: block; font-size: 0.83rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
-    input, select {
-      width: 100%; background: var(--bg); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
-      font-family: inherit; font-size: 0.94rem;
-    }
-    input:focus, select:focus { outline: none; border-color: var(--accent); }
-    .info-list { display: grid; gap: 12px; align-content: start; }
-    .info-item {
-      background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
-    }
-    .info-item small { display: block; color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
-    .info-item strong { font-size: 0.98rem; }
-
-    footer {
-      border-top: 1px solid var(--border); padding: 28px 0 86px;
-      color: var(--muted); font-size: 0.85rem; text-align: center;
-    }
-    .mobile-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-      background: var(--surface); border-top: 1px solid var(--border);
-      padding: 10px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    }
-
-    @media (min-width: 820px) {
-      .nav-links { display: flex; }
-      .hero { padding: 68px 0 72px; }
-      .hero-grid { grid-template-columns: 1.12fr 0.88fr; gap: 44px; }
-      .split-2 { grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-      .booking-wrap { grid-template-columns: 1.15fr 0.85fr; padding: 36px; }
-      .form-grid { grid-template-columns: 1fr 1fr; }
-      .full { grid-column: 1 / -1; }
-      .mobile-bar { display: none; }
-      footer { padding-bottom: 30px; }
-    }
+    footer { background: var(--ink); color: #94a3b8; padding: 28px 20px 80px; text-align: center; font-size: 0.82rem; margin-top: 36px; }
+    .mob { position: fixed; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; z-index: 60; }
+    .mob a { padding: 14px; text-align: center; font-weight: 800; font-size: 0.82rem; color: #fff; }
+    @media (min-width: 780px) { .mob { display: none; } footer { padding-bottom: 30px; } }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav">
-      <a href="#" class="brand">
-        <span class="brand-badge">CP</span>
-        <span>ClearFlow Plumbing &amp; HVAC</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#servicii">Services</a>
-        <a href="#preturi">Pricing</a>
-        <a href="#faq">FAQ</a>
-        <a href="#programare">Book Now</a>
-      </nav>
-      <a class="btn btn-primary btn-sm" href="tel:+13035550172"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span>(303) 555-0172</span></a>
+    <div class="wrap nav">
+      <div class="brand">ClearFlow Plumbing &amp; HVAC <span class="mono" style="font-size:0.75rem; color:#93c5fd; margin-left:8px;">Denver, CO</span></div>
+      <a class="nav-tel mono" href="tel:+13035550172">(303) 555-0172</a>
     </div>
   </header>
 
-  <main>
-    <section class="hero" style="border-top:none;">
-      <div class="container hero-grid">
-        <div>
-          <div class="pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>2940 Larimer St, Denver, CO</span></div>
-          <h1>Licensed Plumbing, Boilers &amp; AC Repair — Upfront Pricing, Same-Day Dispatch.</h1>
-          <p class="hero-sub">Leak repair, water heaters, AC installs, and drain clearing across Greater Denver with zero hidden fees.</p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="tel:+13035550172"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span>Call (303) 555-0172</span></a>
-            <a class="btn btn-wa" href="https://wa.me/13035550172?text=Hi%21%20I%20would%20like%20to%20book%20an%20appointment%20at%20ClearFlow%20Plumbing%20%26%20HVAC." target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span>Book on WhatsApp</span></a>
-            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=2940+Larimer+St+Denver+CO" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Google Maps</span></a>
-          </div>
-          <div class="hero-meta"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <span>Mon – Sat: 07:30 – 20:00 · Same-Day Service</span></div>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="mode-switch">
+          <button type="button" class="mbtn active-em" id="btnEm">EMERGENCY DISPATCH</button>
+          <button type="button" class="mbtn" id="btnSc">SCHEDULED INSTALL</button>
         </div>
-        <div class="hero-media">
-          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=80" alt="ClearFlow Plumbing &amp; HVAC" loading="eager" />
-          <div class="media-caption"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span>Intervenții curate · Deviz clar înainte de lucrare</span></div>
+        <h1>Licensed Plumbing, Boilers &amp; AC Repair — Upfront Pricing, Same-Day Dispatch.</h1>
+        <div class="mode-banner" id="modeBanner">Active leak, burst pipe, or dead water heater? Call directly or text a photo on WhatsApp for priority dispatch.</div>
+        <div class="btn-row">
+          <a class="btn btn-or" id="primaryCta" href="tel:+13035550172">CALL DIRECT: (303) 555-0172</a>
+          <a class="btn btn-co" href="https://wa.me/13035550172?text=Hi%21%20I%20need%20plumbing/HVAC%20help%20from%20ClearFlow%20Plumbing%20%26%20HVAC." target="_blank" rel="noopener">SEND PHOTO ON WHATSAPP</a>
+          <a class="btn btn-wh" href="https://www.google.com/maps/search/?api=1&query=2940+Larimer+St+Denver+CO" target="_blank" rel="noopener">GOOGLE MAPS →</a>
         </div>
       </div>
     </section>
 
-    <section id="servicii">
-      <div class="container">
-        <div class="section-head">
-          <h2>ClearFlow Plumbing &amp; HVAC Services</h2>
-          <p>Reliable, detail-driven service in Denver, CO with instant WhatsApp scheduling.</p>
-        </div>
-        <div class="grid">
-          <div class="card">
-            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-            <h3>Emergency Leak Repair</h3>
-            <p>Fast response for burst pipes, shut-off valves, and water damage prevention.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-            <h3>Water Heaters &amp; Boilers</h3>
-            <p>Tank and tankless installation, flushing, and thermostat repairs.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></div>
-            <h3>AC &amp; Heating Service</h3>
-            <p>Seasonal tune-ups, mini-split installs, and airflow diagnostics.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg></div>
-            <h3>Upfront Quotes</h3>
-            <p>Send a quick photo on WhatsApp for a clear estimate before work starts.</p>
-          </div>
-        </div>
-      </div>
+    <section>
+      <div class="mono" style="color:var(--cobalt); font-size:0.78rem; margin-bottom:8px;">// 24/7 EMERGENCY PLUMBING &AMP; HEATING</div>
+      <div class="spec-grid"><div class="spec-card"><div class="mono code">01</div><h3>Emergency Leak Repair</h3><p>Fast response for burst pipes, shut-off valves, and water damage prevention.</p></div><div class="spec-card"><div class="mono code">02</div><h3>Water Heaters &amp; Boilers</h3><p>Tank and tankless installation, flushing, and thermostat repairs.</p></div><div class="spec-card"><div class="mono code">03</div><h3>AC &amp; Heating Service</h3><p>Seasonal tune-ups, mini-split installs, and airflow diagnostics.</p></div><div class="spec-card"><div class="mono code">04</div><h3>Upfront Quotes</h3><p>Send a quick photo on WhatsApp for a clear estimate before work starts.</p></div></div>
     </section>
 
-    <section id="preturi">
-      <div class="container split-2">
-        <div>
-          <div class="section-head" style="margin-bottom:18px;">
-            <h2>Transparent Starting Prices</h2>
-            <p>Clear estimates upfront — zero surprise add-ons.</p>
-          </div>
-          <div class="price-box">
-          <div class="price-row">
-            <span>Diagnostic &amp; minor leak repair</span>
-            <strong>from $95</strong>
-          </div>
-          <div class="price-row">
-            <span>Faucet / toilet / sink installation</span>
-            <strong>from $140</strong>
-          </div>
-          <div class="price-row">
-            <span>Water heater flush or replacement</span>
-            <strong>from $180</strong>
-          </div>
-          <div class="price-row">
-            <span>AC / boiler tune-up or install</span>
-            <strong>upfront quote</strong>
-          </div>
-          </div>
-        </div>
-        <div id="faq">
-          <div class="section-head" style="margin-bottom:18px;">
-            <h2>Frequently Asked Questions</h2>
-          </div>
-          <div class="faq-list">
-          <details class="faq-item">
-            <summary><span>Can I send a photo on WhatsApp for a quote?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
-            <p>Yes — sending a quick photo lets us give you a clear price range before we arrive.</p>
-          </details>
-          <details class="faq-item">
-            <summary><span>Do you supply replacement parts?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
-            <p>Our trucks stock common valves, traps, and fittings, and we can also install customer-supplied fixtures.</p>
-          </details>
-          <details class="faq-item">
-            <summary><span>Is your workmanship guaranteed?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
-            <p>Every repair is pressure-tested and backed by our written workmanship warranty.</p>
-          </details>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="programare">
-      <div class="container">
-        <div class="booking-wrap">
-          <div>
-            <div class="section-head" style="margin-bottom: 18px;">
-              <h2>Book in 30 Seconds</h2>
-              <p>Fill in the form below to open a pre-filled WhatsApp message.</p>
-            </div>
-            <form id="waForm" class="form-grid">
-              <div>
-                <label for="nume">Your Name</label>
-                <input id="nume" type="text" placeholder="e.g. Alex Miller" required />
-              </div>
-              <div>
-                <label for="extra">Neighborhood / ZIP</label>
-                <input id="extra" type="text" placeholder="e.g. RiNo / 80205" required />
-              </div>
-              <div class="full">
-                <label for="serviciu">Service Needed</label>
-                <select id="serviciu">
-                  <option>Emergency leak / pipe repair</option>
-                  <option>Water heater / boiler</option>
-                  <option>AC / heating service</option>
-                  <option>Fixture install</option>
-                </select>
-              </div>
-              <div class="full">
-                <button type="submit" class="btn btn-wa" style="width: 100%;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span>Send Request on WhatsApp</span></button>
-              </div>
-            </form>
-          </div>
-          <div id="contact" class="info-list">
-            <div class="info-item">
-              <small>Address</small>
-              <strong>2940 Larimer St, Denver, CO</strong>
-            </div>
-            <div class="info-item">
-              <small>Phone & WhatsApp</small>
-              <strong><a href="tel:+13035550172">+13 (303) 555-0172</a></strong>
-            </div>
-            <div class="info-item">
-              <small>Hours</small>
-              <strong>Mon – Sat: 07:30 – 20:00 · Same-Day Service</strong>
-            </div>
-            <a class="btn btn-ghost btn-sm" style="width:100%;" href="https://www.google.com/maps/search/?api=1&query=2940+Larimer+St+Denver+CO" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>Open Directions in Google Maps</span></a>
-          </div>
-        </div>
-      </div>
+    <section>
+      <h2 style="font-size:1.75rem; margin-bottom:18px;">TECHNICAL RATE SHEET</h2>
+      <div class="table-box"><div class="trow"><span class="mono tcode">SPEC-01</span><span class="tdesc">Diagnostic + minor leak / shut-off valve repair</span><strong class="mono tval">from $95</strong></div><div class="trow"><span class="mono tcode">SPEC-02</span><span class="tdesc">Faucet, sink, or toilet installation</span><strong class="mono tval">from $140</strong></div><div class="trow"><span class="mono tcode">SPEC-03</span><span class="tdesc">Water heater flush or replacement</span><strong class="mono tval">from $180</strong></div><div class="trow"><span class="mono tcode">SPEC-04</span><span class="tdesc">Full boiler / AC install &amp; repiping</span><strong class="mono tval">Photo Quote</strong></div></div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      ClearFlow Plumbing &amp; HVAC — 24/7 Emergency Plumbing &amp; Heating · 2940 Larimer St, Denver, CO · Tel: (303) 555-0172
-    </div>
-  </footer>
-
-  <div class="mobile-bar">
-    <a class="btn btn-primary btn-sm" href="tel:+13035550172"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span>Call Now</span></a>
-    <a class="btn btn-wa btn-sm" href="https://wa.me/13035550172?text=Hi%21%20I%20would%20like%20to%20book%20an%20appointment%20at%20ClearFlow%20Plumbing%20%26%20HVAC." target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span>WhatsApp</span></a>
+  <footer class="mono">ClearFlow Plumbing &amp; HVAC · 2940 Larimer St, Denver, CO · (303) 555-0172</footer>
+  <div class="mob">
+    <a href="tel:+13035550172" style="background:var(--orange);">SUNĂ ACUM</a>
+    <a href="https://wa.me/13035550172?text=Hi%21%20I%20need%20plumbing/HVAC%20help%20from%20ClearFlow%20Plumbing%20%26%20HVAC." target="_blank" rel="noopener" style="background:var(--cobalt);">WHATSAPP POZĂ</a>
   </div>
 
   <script>
-    document.getElementById('waForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var nume = document.getElementById('nume').value.trim();
-      var extra = document.getElementById('extra').value.trim();
-      var serviciu = document.getElementById('serviciu').value;
-      var msg = 'Hi! My name is ' + nume + '. I would like to book at ClearFlow Plumbing & HVAC for: ' + serviciu + ' (' + extra + ').';
-      window.open('https://wa.me/13035550172?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    var btnEm = document.getElementById('btnEm'), btnSc = document.getElementById('btnSc'), banner = document.getElementById('modeBanner');
+    btnEm.addEventListener('click', function() {
+      btnEm.className = 'mbtn active-em'; btnSc.className = 'mbtn';
+      banner.textContent = 'Active leak, burst pipe, or dead water heater? Call directly or text a photo on WhatsApp for priority dispatch.';
+      banner.style.borderLeftColor = '#ea580c'; banner.style.background = '#fff7ed';
+    });
+    btnSc.addEventListener('click', function() {
+      btnSc.className = 'mbtn active-sc'; btnEm.className = 'mbtn';
+      banner.textContent = 'New fixtures, boiler tune-up, or AC install? Get a transparent flat-rate quote before any work begins.';
+      banner.style.borderLeftColor = '#1d4ed8'; banner.style.background = '#eff6ff';
     });
   </script>
 </body>
