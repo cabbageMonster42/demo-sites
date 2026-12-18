@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pitstop Tires — Vulcanizare Mobilă Cluj-Napoca | Intervenții Rapide 0733 722 733</title>
+  <meta name="description" content="Pitstop Tires — Vulcanizare mobilă în Cluj-Napoca și împrejurimi. Venim direct la locația ta pentru pană, schimb anvelope și echilibrare. Sună acum: 0733 722 733." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #14181f;
+      --border: #252c38;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --yellow: #facc15;
+      --yellow-hover: #fde047;
+      --wa: #22c55e;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 13, 16, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+    .brand { font-weight: 900; font-size: 1.12rem; display: flex; align-items: center; gap: 10px; letter-spacing: -0.02em; }
+    .brand-tag {
+      background: var(--yellow); color: #000; font-weight: 900; padding: 5px 9px; border-radius: 8px; font-size: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px; border-radius: 10px; font-weight: 800; font-size: 0.95rem;
+      border: 1px solid transparent; cursor: pointer; transition: transform .12s ease, background .15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-yellow { background: var(--yellow); color: #0b0d10; }
+    .btn-yellow:hover { background: var(--yellow-hover); }
+    .btn-wa { background: var(--wa); color: #052e16; }
+    .btn-wa:hover { background: #4ade80; }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-sm { padding: 9px 14px; font-size: 0.88rem; }
+
+    .hero {
+      padding: 52px 0 46px;
+      background: radial-gradient(850px 380px at 50% -10%, rgba(250, 204, 21, 0.16), transparent 70%);
+    }
+    .alert-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #fef08a; padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 5.2vw, 3.25rem); line-height: 1.08; font-weight: 900; letter-spacing: -0.03em; max-width: 780px; margin-bottom: 16px; }
+    h1 span { color: var(--yellow); }
+    .hero p { color: var(--muted); font-size: 1.06rem; max-width: 640px; margin-bottom: 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    section { padding: 48px 0; }
+    h2 { font-size: 1.7rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 26px; max-width: 620px; }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .step {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
+    }
+    .step-num {
+      display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 999px;
+      background: var(--yellow); color: #000; font-weight: 900; font-size: 0.9rem; margin-bottom: 12px;
+    }
+    .step h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: 0.92rem; }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px;
+      display: grid; grid-template-columns: 1fr; gap: 22px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    label { display: block; font-size: 0.84rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    input, select {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+      font-family: inherit; font-size: 0.95rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--yellow); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 0 84px; text-align: center;
+      color: var(--muted); font-size: 0.86rem;
+    }
+    .mobile-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: rgba(11, 13, 16, 0.97); border-top: 1px solid var(--border);
+      padding: 10px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .panel { grid-template-columns: 1.15fr 0.85fr; padding: 34px; }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .full { grid-column: 1 / -1; }
+      .mobile-bar { display: none; }
+      footer { padding-bottom: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-tag">PITSTOP</span>
+        <span>Pitstop Tires · Cluj</span>
+      </a>
+      <a class="btn btn-yellow btn-sm" href="tel:+40733722733">🚨 0733 722 733</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="alert-pill">⚡ Vulcanizare Mobilă · Cluj-Napoca &amp; Împrejurimi</div>
+        <h1>Ai pană sau vrei schimbul de anvelope <span>direct la tine</span>? Venim noi.</h1>
+        <p>
+          Pitstop Tires intervine rapid cu atelierul mobil complet echipat în Cluj-Napoca — acasă, la birou sau pe marginea drumului. Fără platformă, fără timp pierdut la cozi.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-yellow" href="tel:+40733722733">📞 Sună acum: 0733 722 733</a>
+          <a class="btn btn-wa" href="https://wa.me/40733722733?text=Bun%C4%83%20ziua!%20Am%20nevoie%20de%20vulcanizare%20mobil%C4%83%20%C3%AEn%20Cluj-Napoca." target="_blank" rel="noopener">📍 Trimite locația pe WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Cum funcționează în 3 pași simpli</h2>
+        <p class="sub">Simplu și rapid, oriunde ești blocat în Cluj-Napoca, Florești, Apahida sau Baciu.</p>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <h3>Suni sau trimiți pin-ul pe WhatsApp</h3>
+            <p>Ne spui unde ești și ce problemă ai (pană, anvelopă tăiată sau schimb sezonier).</p>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <h3>Echipa mobilă ajunge la tine</h3>
+            <p>Duba Pitstop Tires vine dotată cu aparat de dejantat, echilibrat și consumabile complete.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <h3>Pleci la drum în siguranță</h3>
+            <p>Reparăm sau schimbăm roțile pe loc, fără să chemi platforma auto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interventie">
+      <div class="container">
+        <div class="panel">
+          <div>
+            <h2>Solicită intervenție rapidă</h2>
+            <p class="sub" style="margin-bottom: 18px;">Completează rapid și trimite direct pe WhatsApp către echipa Pitstop Tires.</p>
+            <form id="waForm" class="form-grid">
+              <div>
+                <label for="zona">Zona / Strada din Cluj</label>
+                <input id="zona" type="text" placeholder="Ex: Mărăști / Str. Traian Vuia" required />
+              </div>
+              <div>
+                <label for="dim">Mașină &amp; dimensiune roată</label>
+                <input id="dim" type="text" placeholder="Ex: Skoda Octavia / 205/55 R16" required />
+              </div>
+              <div class="full">
+                <label for="tip">Tip intervenție</label>
+                <select id="tip">
+                  <option>Urgență — Pană de cauciuc pe loc</option>
+                  <option>Schimb anvelope sezonier la domiciliu / birou</option>
+                  <option>Echilibrare roți / schimb valvă</option>
+                  <option>Flotă firmă (mai multe mașini)</option>
+                </select>
+              </div>
+              <div class="full">
+                <button type="submit" class="btn btn-wa" style="width:100%;">📍 Trimite cererea pe WhatsApp</button>
+              </div>
+            </form>
+          </div>
+          <div style="display:grid; gap:14px; align-content:start;">
+            <div class="step">
+              <h3>📍 Sediu / Bază Cluj-Napoca</h3>
+              <p>Str. Traian Vuia nr. 101A, Cluj-Napoca</p>
+            </div>
+            <div class="step">
+              <h3>📞 Telefon Urgențe &amp; Programări</h3>
+              <p><a href="tel:+40733722733" style="color:var(--yellow); font-weight:800; font-size:1.1rem;">0733 722 733</a></p>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&query=Strada+Traian+Vuia+101A+Cluj-Napoca" target="_blank" rel="noopener">🗺️ Deschide sediul în Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Pitstop Tires — Vulcanizare Mobilă Cluj-Napoca · Str. Traian Vuia nr. 101A · Tel: 0733 722 733
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn btn-yellow btn-sm" href="tel:+40733722733">📞 Sună acum</a>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/40733722733?text=Bun%C4%83%20ziua!%20Am%20nevoie%20de%20vulcanizare%20mobil%C4%83%20%C3%AEn%20Cluj-Napoca." target="_blank" rel="noopener">📍 WhatsApp</a>
+  </div>
+
+  <script>
+    document.getElementById('waForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var zona = document.getElementById('zona').value.trim();
+      var dim = document.getElementById('dim').value.trim();
+      var tip = document.getElementById('tip').value;
+      var msg = 'Bună ziua! Solicit Pitstop Tires: ' + tip + ' | Locație: ' + zona + ' | Mașină/Roți: ' + dim;
+      window.open('https://wa.me/40733722733?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>

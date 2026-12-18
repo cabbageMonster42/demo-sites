@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primat Silver — Service Auto &amp; Vulcanizare Fundeni | Sector 2, București</title>
+  <meta name="description" content="Primat Silver — Service auto și vulcanizare pe Șos. Fundeni nr. 272, Sector 2, București. Schimb anvelope, echilibrare, mecanică rapidă. Programări: 0757 117 170." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --dark: #111827;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #dc2626;
+      --accent-hover: #b91c1c;
+      --wa: #16a34a;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 14px; }
+    .brand { font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+    .brand-dot {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.9rem;
+    }
+    .nav-links { display: none; gap: 24px; color: var(--muted); font-weight: 600; font-size: 0.92rem; }
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+      border: 1px solid transparent; cursor: pointer; transition: all .14s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: #15803d; }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--text); }
+    .btn-sm { padding: 9px 14px; font-size: 0.88rem; }
+
+    .hero {
+      background: linear-gradient(180deg, #111827 0%, #1f2937 100%);
+      color: #fff; padding: 56px 0 54px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(220, 38, 38, 0.2); border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #fecaca; padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.12; letter-spacing: -0.03em; max-width: 780px; margin-bottom: 16px; }
+    .hero p { color: #d1d5db; max-width: 630px; font-size: 1.05rem; margin-bottom: 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .trust-strip {
+      background: #fff; border-bottom: 1px solid var(--border); padding: 20px 0;
+    }
+    .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .trust-item { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.92rem; }
+
+    section { padding: 52px 0; }
+    h2 { font-size: 1.75rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .lead { color: var(--muted); max-width: 620px; margin-bottom: 28px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .card h3 { font-size: 1.06rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .icon { font-size: 1.4rem; margin-bottom: 10px; display: block; }
+
+    .panel {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 26px;
+      display: grid; grid-template-columns: 1fr; gap: 24px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px;
+      font-family: inherit; font-size: 0.95rem; background: #fff;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    .contact-box {
+      background: #f9fafb; border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      display: grid; gap: 14px; align-content: start;
+    }
+    .contact-box small { display: block; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .contact-box strong { font-size: 1.02rem; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 0 84px; text-align: center;
+      color: var(--muted); font-size: 0.86rem; background: #fff;
+    }
+    .mobile-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: #fff; border-top: 1px solid var(--border);
+      padding: 10px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .panel { grid-template-columns: 1.15fr 0.85fr; padding: 34px; }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .full { grid-column: 1 / -1; }
+      .mobile-bar { display: none; }
+      footer { padding-bottom: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-dot">PS</span>
+        <span>Primat Silver · Fundeni</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#servicii">Servicii</a>
+        <a href="#programare">Programare</a>
+        <a href="#contact">Locație</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="tel:+40757117170">📞 0757 117 170</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">📍 Șos. Fundeni nr. 272, Sector 2, București</div>
+        <h1>Service Auto &amp; Vulcanizare rapidă pe Șoseaua Fundeni.</h1>
+        <p>Schimb anvelope, echilibrare roți, reparații pană și lucrări de mecanică auto executate corect. Programează-te direct telefonic sau pe WhatsApp.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="tel:+40757117170">📞 Sună: 0757 117 170</a>
+          <a class="btn btn-wa" href="https://wa.me/40757117170?text=Bun%C4%83%20ziua!%20A%C8%99%20dori%20o%20programare%20la%20Service%20%26%20Vulcanizare%20Fundeni." target="_blank" rel="noopener">💬 Scrie pe WhatsApp</a>
+          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Soseaua+Fundeni+272+Sector+2+Bucuresti" target="_blank" rel="noopener">🗺️ Vezi pe hartă</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">✅ Acces ușor direct din Șos. Fundeni</div>
+        <div class="trust-item">✅ Vulcanizare &amp; Echilibrare Roți</div>
+        <div class="trust-item">✅ Service Auto &amp; Revizii Periodice</div>
+        <div class="trust-item">✅ Programare rapidă fără așteptare</div>
+      </div>
+    </div>
+
+    <section id="servicii">
+      <div class="container">
+        <h2>Servicii disponibile în atelier</h2>
+        <p class="lead">Soluții complete pentru roți și întreținerea mașinii tale în Sector 2.</p>
+        <div class="grid">
+          <div class="card">
+            <span class="icon">🛞</span>
+            <h3>Vulcanizare &amp; Schimb Sezonier</h3>
+            <p>Montaj și demontaj anvelope, reparații pană, schimbat valve și verificare presiune pentru autoturisme și SUV-uri.</p>
+          </div>
+          <div class="card">
+            <span class="icon">⚖️</span>
+            <h3>Echilibrare Computerizată</h3>
+            <p>Echilibrare precisă a roților pentru confort la drum lung și protecția articulațiilor.</p>
+          </div>
+          <div class="card">
+            <span class="icon">🛠️</span>
+            <h3>Mecanică Auto &amp; Revizii</h3>
+            <p>Revizii ulei și filtre, sistem de frânare, suspensie, direcție și verificări înainte de drum sau ITP.</p>
+          </div>
+          <div class="card">
+            <span class="icon">🚗</span>
+            <h3>Verificări Rapide</h3>
+            <p>Constatări mecanice transparente, fără costuri ascunse, cu piese potrivite modelului tău.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programare">
+      <div class="container">
+        <div class="panel">
+          <div>
+            <h2>Programează-te în 30 de secunde</h2>
+            <p class="lead" style="margin-bottom: 18px;">Completează detaliile de mai jos pentru a trimite direct mesajul pe WhatsApp.</p>
+            <form id="waForm" class="form-grid">
+              <div>
+                <label for="nume">Nume</label>
+                <input id="nume" type="text" placeholder="Ex: Mihai Ionescu" required />
+              </div>
+              <div>
+                <label for="masina">Model mașină</label>
+                <input id="masina" type="text" placeholder="Ex: Dacia Duster / R16" required />
+              </div>
+              <div class="full">
+                <label for="serviciu">Serviciu</label>
+                <select id="serviciu">
+                  <option>Schimb anvelope + echilibrare</option>
+                  <option>Reparație pană / vulcanizare</option>
+                  <option>Revizie ulei &amp; filtre</option>
+                  <option>Mecanică auto / frâne / suspensie</option>
+                </select>
+              </div>
+              <div class="full">
+                <button type="submit" class="btn btn-wa" style="width:100%;">💬 Trimite programarea pe WhatsApp</button>
+              </div>
+            </form>
+          </div>
+          <div id="contact" class="contact-box">
+            <div>
+              <small>Locație</small>
+              <strong>Șos. Fundeni nr. 272, Sector 2, București</strong>
+            </div>
+            <div>
+              <small>Telefon &amp; WhatsApp</small>
+              <strong><a href="tel:+40757117170">+40 757 117 170</a></strong>
+            </div>
+            <div>
+              <a class="btn btn-outline btn-sm" style="width:100%;" href="https://www.google.com/maps/search/?api=1&query=Soseaua+Fundeni+272+Sector+2+Bucuresti" target="_blank" rel="noopener">🗺️ Deschide în Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Primat Silver — Service Auto &amp; Vulcanizare Fundeni · Șos. Fundeni nr. 272, Sector 2, București · Tel: 0757 117 170
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn btn-primary btn-sm" href="tel:+40757117170">📞 Sună acum</a>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/40757117170?text=Bun%C4%83%20ziua!%20A%C8%99%20dori%20o%20programare%20la%20Vulcanizare%20Fundeni." target="_blank" rel="noopener">💬 WhatsApp</a>
+  </div>
+
+  <script>
+    document.getElementById('waForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nume = document.getElementById('nume').value.trim();
+      var masina = document.getElementById('masina').value.trim();
+      var serviciu = document.getElementById('serviciu').value;
+      var msg = 'Bună ziua! Sunt ' + nume + '. Aș dori o programare la Primat Silver Fundeni pentru: ' + serviciu + ' (' + masina + ').';
+      window.open('https://wa.me/40757117170?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
