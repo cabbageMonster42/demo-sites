@@ -3,37 +3,238 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Demo Site-uri Prezentare Afaceri Locale</title>
+  <title>WebRapid RO — Site-uri Moderne pentru Afaceri Locale în 24h</title>
+  <meta name="description" content="Site-uri rapide de prezentare pentru afaceri locale din România. Livrate în 24h cu programare WhatsApp, prețuri transparente și Google Maps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0f1318; color: #f3f6fa; margin: 0; padding: 48px 20px; }
-    .wrap { max-width: 780px; margin: 0 auto; }
-    h1 { font-size: 1.9rem; margin-bottom: 10px; }
-    p { color: #9aa7b8; margin-bottom: 28px; }
-    .list { display: grid; gap: 14px; }
-    a.card { display: block; background: #171d26; border: 1px solid #2a3444; border-radius: 14px; padding: 20px; color: inherit; text-decoration: none; }
-    a.card:hover { border-color: #f59e0b; }
-    strong { display: block; font-size: 1.1rem; margin-bottom: 4px; }
-    span { color: #9aa7b8; font-size: 0.92rem; }
+    :root { --bg:#090d14; --surface:#121824; --border:#232e42; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter', system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.58; }
+    h1,h2,h3 { font-family:'Space Grotesk', system-ui, sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 22px; }
+    header { border-bottom:1px solid var(--border); background:rgba(9,13,20,0.92); position:sticky; top:0; z-index:40; backdrop-filter:blur(12px); }
+    .nav { display:flex; align-items:center; justify-content:space-between; height:68px; }
+    .logo { font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:1.2rem; letter-spacing:-0.02em; }
+    .logo span { color:var(--accent); }
+    .nav-r { display:flex; gap:20px; font-size:0.9rem; color:var(--muted); font-weight:600; }
+    .nav-r a:hover { color:#fff; }
+    .hero { padding:72px 0 56px; text-align:center; background:radial-gradient(850px 380px at 50% -10%, rgba(56,189,248,0.14), transparent 70%); }
+    .pill { display:inline-block; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3); color:#7dd3fc; padding:6px 14px; border-radius:999px; font-size:0.8rem; font-weight:600; margin-bottom:18px; }
+    h1 { font-size:clamp(2.1rem, 5vw, 3.45rem); line-height:1.06; letter-spacing:-0.03em; max-width:820px; margin:0 auto 16px; }
+    .hero p { color:var(--muted); max-width:620px; margin:0 auto 28px; font-size:1.05rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 22px; border-radius:10px; font-weight:700; font-size:0.94rem; border:1px solid transparent; }
+    .btn-primary { background:var(--accent); color:#082f49; }
+    .btn-ghost { background:var(--surface); color:#fff; border-color:var(--border); }
+    section { padding:56px 0; border-top:1px solid var(--border); }
+    h2 { font-size:1.9rem; letter-spacing:-0.02em; margin-bottom:8px; }
+    .sub { color:var(--muted); margin-bottom:24px; }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+    .fbtn { background:var(--surface); color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:7px 14px; font-size:0.84rem; font-weight:600; cursor:pointer; }
+    .fbtn.active, .fbtn:hover { background:var(--accent); color:#082f49; border-color:var(--accent); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:18px; }
+    .demo-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:border-color .15s ease, transform .15s ease; }
+    .demo-card:hover { border-color:var(--accent); transform:translateY(-3px); }
+    .thumb { aspect-ratio:16/9; overflow:hidden; background:#0f172a; }
+    .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .card-body { padding:20px; display:flex; flex-direction:column; gap:8px; flex:1; }
+    .tag { align-self:flex-start; font-size:0.74rem; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(56,189,248,0.12); color:#7dd3fc; }
+    .card-body h3 { font-size:1.12rem; }
+    .card-body p { color:var(--muted); font-size:0.88rem; flex:1; }
+    .open-link { color:var(--accent); font-weight:700; font-size:0.88rem; margin-top:4px; }
+    .pricing { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; }
+    .price-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:26px; display:flex; flex-direction:column; gap:14px; }
+    .price-card.featured { border-color:var(--accent); box-shadow:0 0 0 1px rgba(56,189,248,0.3); }
+    .amount { font-family:'Space Grotesk', sans-serif; font-size:2rem; font-weight:700; }
+    .amount small { font-family:'Inter', sans-serif; font-size:0.88rem; color:var(--muted); font-weight:500; }
+    ul.feats { list-style:none; display:grid; gap:9px; color:var(--muted); font-size:0.91rem; }
+    ul.feats li { display:flex; align-items:center; gap:8px; }
+    ul.feats svg { color:#38bdf8; flex-shrink:0; }
+    footer { border-top:1px solid var(--border); padding:28px 0; text-align:center; color:var(--muted); font-size:0.85rem; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Demo-uri Site-uri Prezentare</h1>
-    <p>Pagini rapide, optimizate pentru mobil, cu programare directă pe WhatsApp și integrare Google Maps.</p>
-    <div class="list">
-      <a class="card" href="./rusu-cars/">
-        <strong>Rusu Cars — Vulcanizare &amp; Mecanică Auto (Sector 6, București)</strong>
-        <span>Șos. Uverturii nr. 108 · Programare WhatsApp + Google Maps</span>
-      </a>
-      <a class="card" href="./vulcanizare-fundeni/">
-        <strong>Primat Silver — Service Auto &amp; Vulcanizare Fundeni (Sector 2, București)</strong>
-        <span>Șos. Fundeni nr. 272 · Programare WhatsApp + Google Maps</span>
-      </a>
-      <a class="card" href="./pitstop-tires-cluj/">
-        <strong>Pitstop Tires — Vulcanizare Mobilă (Cluj-Napoca)</strong>
-        <span>Str. Traian Vuia nr. 101A · Intervenții rapide &amp; locație WhatsApp</span>
-      </a>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="logo">WebRapid<span>.RO</span></a>
+      <div class="nav-r">
+        <a href="#portofoliu">10 Demo-uri Live</a>
+        <a href="#preturi">Prețuri</a>
+        <a href="./kit/">Template Kit ($39)</a>
+      </div>
     </div>
-  </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top:none;">
+      <div class="wrap">
+        <div class="pill">Livrat în 24h · Fără abonament lunar · Optimizat mobil</div>
+        <h1>Site-uri care aduc programări pe WhatsApp pentru afaceri locale.</h1>
+        <p>Fără WordPress greoi sau taxe ascunse. Primești un site ultra-rapid, personalizat pe datele afacerii tale, cu listă de prețuri, FAQ, apel direct și formular WhatsApp.</p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="#portofoliu">Explorează cele 10 demo-uri</a>
+          <a class="btn btn-ghost" href="#preturi">Vezi pachetele (de la 890 RON)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="portofoliu">
+      <div class="wrap">
+        <h2>Portofoliu Demo-uri Live</h2>
+        <p class="sub">Fiecare demo are design dedicat nișei, fotografie curată, listă de prețuri și programare directă pe WhatsApp.</p>
+        <div class="filters"><button class="fbtn active" data-filter="all">Toate (10)</button><button class="fbtn" data-filter="Auto &amp; Vulcanizare">Auto &amp; Vulcanizare</button><button class="fbtn" data-filter="Barbershop">Barbershop</button><button class="fbtn" data-filter="Cabinet Veterinar">Cabinet Veterinar</button><button class="fbtn" data-filter="Instalații &amp; HVAC">Instalații &amp; HVAC</button><button class="fbtn" data-filter="Salon Înfrumusețare">Salon Înfrumusețare</button><button class="fbtn" data-filter="Vulcanizare Mobilă">Vulcanizare Mobilă</button></div>
+        <div class="grid" id="demoGrid">
+        <a class="demo-card" data-niche="Auto &amp; Vulcanizare" href="./rusu-cars/">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1000&q=80" alt="Rusu Cars" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="tag">Auto &amp; Vulcanizare</span>
+            <h3>Rusu Cars</h3>
+            <p>Vulcanizare, Jante &amp; Mecanică Auto · Sector 6, București</p>
+            <span class="open-link">Deschide demo live →</span>
+          </div>
+        </a>
+        <a class="demo-card" data-niche="Auto &amp; Vulcanizare" href="./vulcanizare-fundeni/">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1000&q=80" alt="Primat Silver · Fundeni" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="tag">Auto &amp; Vulcanizare</span>
+            <h3>Primat Silver · Fundeni</h3>
+            <p>Service Auto &amp; Vulcanizare · Sector 2, București</p>
+            <span class="open-link">Deschide demo live →</span>
+          </div>
+        </a>
+        <a class="demo-card" data-niche="Vulcanizare Mobilă" href="./pitstop-tires-cluj/">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1000&q=80" alt="Pitstop Tires" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="tag">Vulcanizare Mobilă</span>
+            <h3>Pitstop Tires</h3>
+            <p>Vulcanizare Mobilă Cluj-Napoca · Cluj-Napoca</p>
+            <span class="open-link">Deschide demo live →</span>
+          </div>
+        </a>
+        <a class="demo-card" data-niche="Cabinet Veterinar" href="./pro-anima-vet/">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=1000&q=80" alt="Pro Anima Vet" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="tag">Cabinet Veterinar</span>
+            <h3>Pro Anima Vet</h3>
+            <p>Cabinet Veterinar · Piața Domenii · Sector 1, București</p>
+            <span class="open-link">Deschide demo live →</span>
+          </div>
+        </a>
+        <a class="demo-card" data-niche="Instalații &amp; HVAC" href="./edural-instal/">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=80" alt="Edural Instal" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="tag">Instalații &amp; HVAC</span>
+            <h3>Edural Instal</h3>
+            <p>Instalații Sanitare, Termice &amp; Centrale · Sector 5, București</p>
+            <span class="open-link">Deschide demo live →</span>
+          </div>
+        </a>
+        <a class="demo-card" data-niche="Instalații &amp; HVAC" href="./abc-instalatii/">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=80" alt="ABC Instalații Sanitare" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="tag">Instalații &amp; HVAC</span>
+            <h3>ABC Instalații Sanitare</h3>
+            <p>Instalații Sanitare &amp; Termice · Sector 3 · Sector 3, București</p>
+            <span class="open-link">Deschide demo live →</span>
+          </div>
+        </a>
+        <a class="demo-card" data-niche="Barbershop" href="./expert-barbers-dorobanti/">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1000&q=80" alt="Expert Barbers Traditional" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="tag">Barbershop</span>
+            <h3>Expert Barbers Traditional</h3>
+            <p>Barber Shop · Dorobanți, Sector 1 · Sector 1, București</p>
+            <span class="open-link">Deschide demo live →</span>
+          </div>
+        </a>
+        <a class="demo-card" data-niche="Salon Înfrumusețare" href="./global-beauty-salon/">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80" alt="Global Beauty Salon" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="tag">Salon Înfrumusețare</span>
+            <h3>Global Beauty Salon</h3>
+            <p>Salon Înfrumusețare, Coafor &amp; Frizerie · Sector 1, București</p>
+            <span class="open-link">Deschide demo live →</span>
+          </div>
+        </a>
+        <a class="demo-card" data-niche="Salon Înfrumusețare" href="./illusion-salon/">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80" alt="Illusion Salon" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="tag">Salon Înfrumusețare</span>
+            <h3>Illusion Salon</h3>
+            <p>Coafor, Manichiură &amp; Cosmetică · Sector 2 · Sector 2, București</p>
+            <span class="open-link">Deschide demo live →</span>
+          </div>
+        </a>
+        <a class="demo-card" data-niche="Salon Înfrumusețare" href="./chic-and-go-salon/">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80" alt="Chic &amp; GO Salon" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="tag">Salon Înfrumusețare</span>
+            <h3>Chic &amp; GO Salon</h3>
+            <p>Coafor, Manichiură &amp; Cosmetică · Sector 5 · Sector 5, București</p>
+            <span class="open-link">Deschide demo live →</span>
+          </div>
+        </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="preturi">
+      <div class="wrap">
+        <h2>Pachete Transparente</h2>
+        <p class="sub">Plătești doar după ce vezi varianta live cu datele și pozele afacerii tale.</p>
+        <div class="pricing">
+          <div class="price-card">
+            <span class="tag">START</span>
+            <div class="amount">890 RON <small>o singură dată</small></div>
+            <ul class="feats">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Pagină completă optimizată mobil</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Buton apel direct + formular WhatsApp</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Listă servicii, prețuri, FAQ &amp; Google Maps</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Livrare garantată în 24 de ore</li>
+            </ul>
+          </div>
+          <div class="price-card featured">
+            <span class="tag">PRO · CEL MAI ALES</span>
+            <div class="amount">1.490 RON <small>o singură dată</small></div>
+            <ul class="feats">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Tot ce include pachetul START</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Conectare domeniu propriu (.ro) + SSL gratuit</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Optimizare SEO local + profil Google Business</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Integrare poze reale + ajustări nelimitate 7 zile</li>
+            </ul>
+          </div>
+          <div class="price-card">
+            <span class="tag">MENTENANȚĂ OPȚIONALĂ</span>
+            <div class="amount">150 RON <small>/ lună</small></div>
+            <ul class="feats">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Modificări prețuri, poze &amp; oferte sezoniere</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Suport rapid pe WhatsApp</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Monitorizare disponibilitate 24/7</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Anulare oricând, fără contract</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">WebRapid RO · Site-uri rapide pentru afaceri locale · <a href="./kit/" style="color:#38bdf8;">International Template Kit ($39)</a></div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.fbtn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.fbtn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var f = btn.getAttribute('data-filter');
+        document.querySelectorAll('.demo-card').forEach(function (c) {
+          c.style.display = (f === 'all' || c.getAttribute('data-niche') === f) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
 </body>
 </html>
