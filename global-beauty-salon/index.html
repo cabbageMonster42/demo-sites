@@ -4,11 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Global Beauty Salon — Salon Înfrumusețare, Coafor &amp; Frizerie | Sector 1, București</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#faf6f2; --surface:#ffffff; --plum:#4a1228; --blush:#ead6d1; --ink:#221319; --muted:#745b64; --line:#e8dcd6; }
+    :root { --bg:#faf6f2; --surface:#fff; --plum:#4a1228; --ink:#221319; --muted:#745b64; --line:#e8dcd6; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:'Plus Jakarta Sans', system-ui, sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
     h1,h2,.serif { font-family:'Cormorant Garamond', Georgia, serif; font-weight:500; }
@@ -17,50 +15,37 @@
 
     header { padding:20px 0; border-bottom:1px solid var(--line); }
     .nav { display:flex; justify-content:space-between; align-items:center; }
-    .brand { font-family:'Cormorant Garamond', serif; font-size:1.55rem; font-weight:600; color:var(--plum); letter-spacing:0.02em; }
+    .brand { font-family:'Cormorant Garamond', serif; font-size:1.55rem; font-weight:600; color:var(--plum); }
     .nav-btn { border:1px solid var(--plum); color:var(--plum); padding:8px 18px; border-radius:999px; font-size:0.84rem; font-weight:600; }
 
-    .hero { padding:56px 0 64px; }
+    .hero { padding:52px 0; }
     .hero-grid { display:grid; grid-template-columns:1fr; gap:36px; align-items:center; }
-    .loc-tag { font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-bottom:14px; display:block; }
-    h1 { font-size:clamp(2.6rem, 6vw, 4.4rem); line-height:1.02; color:var(--plum); margin-bottom:18px; }
-    .hero p { color:var(--muted); max-width:480px; margin-bottom:28px; font-size:1rem; }
-    .cta { display:flex; flex-wrap:wrap; gap:12px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; padding:13px 26px; border-radius:999px; font-size:0.88rem; font-weight:600; cursor:pointer; border:1px solid var(--plum); }
+    h1 { font-size:clamp(2.5rem, 6vw, 4.2rem); line-height:1.02; color:var(--plum); margin:12px 0 16px; }
+    .portrait { max-width:390px; width:100%; margin:0 auto; aspect-ratio:3/4; border:1px solid var(--plum); padding:10px; background:#fff; }
+    .portrait img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    .pkg-grid { display:grid; grid-template-columns:1fr; gap:26px; padding:48px 0 80px; border-top:1px solid var(--line); align-items:start; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 18px; }
+    .tbtn { background:transparent; border:1px solid var(--line); color:var(--muted); padding:8px 16px; border-radius:999px; font-size:0.84rem; font-weight:600; cursor:pointer; }
+    .tbtn.active { background:var(--plum); color:#fff; border-color:var(--plum); }
+    .tpanel { background:var(--surface); border:1px solid var(--line); }
+    .tr { display:flex; align-items:center; gap:14px; padding:18px 22px; border-bottom:1px solid var(--line); cursor:pointer; }
+    .tr:last-child { border-bottom:none; }
+    .tr input { accent-color:var(--plum); width:18px; height:18px; }
+    .tr div { flex:1; }
+    .tr strong { display:block; font-family:'Cormorant Garamond', serif; font-size:1.32rem; }
+    .tr small { color:var(--muted); font-size:0.8rem; }
+    .tp { color:var(--plum); font-weight:600; white-space:nowrap; }
+
+    .bag { background:var(--surface); border:1px solid var(--plum); padding:28px; position:sticky; top:20px; display:grid; gap:12px; }
+    input[type="text"], input[type="date"] { width:100%; padding:10px 12px; border:1px solid var(--line); background:var(--bg); font-family:inherit; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 22px; border-radius:999px; font-size:0.86rem; font-weight:600; cursor:pointer; border:1px solid var(--plum); }
     .btn-plum { background:var(--plum); color:#fff; }
     .btn-out { background:transparent; color:var(--plum); }
 
-    .portrait {
-      max-width:420px; width:100%; margin:0 auto; aspect-ratio:3/4; overflow:hidden;
-      border:1px solid var(--plum); padding:10px; background:#fff;
-    }
-    .portrait img { width:100%; height:100%; object-fit:cover; display:block; }
-
-    .menu-sec { padding:64px 0; border-top:1px solid var(--line); }
-    .menu-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:18px; margin-bottom:28px; }
-    .menu-head h2 { font-size:clamp(2.1rem, 4.5vw, 3rem); color:var(--plum); }
-    .tabs { display:flex; flex-wrap:wrap; gap:8px; }
-    .tbtn { background:transparent; border:1px solid var(--line); color:var(--muted); padding:9px 18px; border-radius:999px; font-size:0.86rem; font-weight:600; cursor:pointer; }
-    .tbtn.active { background:var(--plum); color:#fff; border-color:var(--plum); }
-
-    .tpanel { background:var(--surface); border:1px solid var(--line); }
-    .tr { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:22px 26px; border-bottom:1px solid var(--line); }
-    .tr:last-child { border-bottom:none; }
-    .tr strong { display:block; font-family:'Cormorant Garamond', serif; font-size:1.38rem; color:var(--ink); }
-    .tr small { color:var(--muted); font-size:0.82rem; }
-    .tp { color:var(--plum); font-weight:600; white-space:nowrap; }
-
-    .book-sec { padding:60px 0 80px; border-top:1px solid var(--line); }
-    .book-grid { display:grid; grid-template-columns:1fr; gap:30px; background:var(--surface); border:1px solid var(--line); padding:32px; }
-    input, select { width:100%; padding:12px 14px; border:1px solid var(--line); background:var(--bg); font-family:inherit; font-size:0.92rem; }
-    footer { border-top:1px solid var(--line); padding:26px 20px 80px; text-align:center; color:var(--muted); font-size:0.82rem; }
-    .mob { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:10px 14px; display:grid; grid-template-columns:1fr 1fr; gap:10px; z-index:60; }
-
-    @media (min-width:820px) {
+    @media (min-width:860px) {
       .hero-grid { grid-template-columns:1.15fr 0.85fr; }
-      .book-grid { grid-template-columns:1.15fr 0.85fr; padding:44px; }
-      .mob { display:none; }
-      footer { padding-bottom:32px; }
+      .pkg-grid { grid-template-columns:1.3fr 0.7fr; }
     }
   </style>
 </head>
@@ -76,65 +61,73 @@
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <span class="loc-tag">Str. Aron Cotruș nr. 61A, Sector 1, București</span>
+          <span style="font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted);">Str. Aron Cotruș nr. 61A, Sector 1, București</span>
           <h1><em>Coafor, stilism și înfrumusețare completă în zona Nordului, Sector 1.</em></h1>
-          <p>Global Beauty Salon pe Str. Aron Cotruș 61A — tunsori moderne, vopsit balayage, coafat de ocazie și îngrijire profesională cu programare rapidă.</p>
-          <div class="cta">
-            <a class="btn btn-plum" href="https://wa.me/40787359502?text=Bun%C4%83%20ziua%21%20A%C8%99%20dori%20o%20programare%20la%20Global%20Beauty%20Salon." target="_blank" rel="noopener">Programează pe WhatsApp</a>
-            <a class="btn btn-out" href="tel:+40787359502">Sună · 0787 359 502</a>
+          <p style="color:var(--muted); max-width:480px; margin-bottom:24px;">Global Beauty Salon pe Str. Aron Cotruș 61A — tunsori moderne, vopsit balayage, coafat de ocazie și îngrijire profesională cu programare rapidă.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a class="btn btn-plum" href="#pachet">Configurează Programarea ↓</a>
+            <a class="btn btn-out" href="https://www.google.com/maps/search/?api=1&query=Strada+Aron+Cotrus+61A+Sector+1+Bucuresti" target="_blank" rel="noopener">Google Maps →</a>
           </div>
         </div>
-        <div class="portrait">
-          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85" alt="Global Beauty Salon" />
-        </div>
+        <div class="portrait"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85" alt="Global Beauty Salon" /></div>
       </div>
     </section>
 
-    <section class="menu-sec">
-      <div class="menu-head">
-        <h2>Meniu Tratamente</h2>
-        <div class="tabs"><button type="button" class="tbtn active" data-tab="hair">Coafor &amp; Culoare</button><button type="button" class="tbtn" data-tab="nails">Manichiură &amp; Pedichiură</button><button type="button" class="tbtn" data-tab="beauty">Cosmetică &amp; Sprâncene</button></div>
+    <section id="pachet" class="pkg-grid">
+      <div>
+        <h2 style="font-size:2.3rem; color:var(--plum);">Creează Pachetul Tău</h2>
+        <p style="color:var(--muted); font-size:0.92rem;">Bifează unul sau mai multe tratamente — calculăm automat durata totală și prețul estimativ.</p>
+        <div class="tabs"><button type="button" class="tbtn active" data-tab="hair">Coafor &amp; Culoare</button><button type="button" class="tbtn" data-tab="nails">Manichiură &amp; Pedichiură</button><button type="button" class="tbtn" data-tab="brows">Cosmetică &amp; Sprâncene</button></div>
+        <div class="tpanel" id="p-hair" style="display:block;"><label class="tr"><input type="checkbox" class="s-cb" data-t="Tuns, spălat &amp; coafat lejer" data-m="45" data-p="120" checked /><div><strong>Tuns, spălat &amp; coafat lejer</strong><small>45 min</small></div><span class="tp">120 RON</span></label><label class="tr"><input type="checkbox" class="s-cb" data-t="Vopsit rădăcină / integral" data-m="90" data-p="220"  /><div><strong>Vopsit rădăcină / integral</strong><small>90 min</small></div><span class="tp">220 RON</span></label><label class="tr"><input type="checkbox" class="s-cb" data-t="Balayage &amp; Gloss" data-m="150" data-p="380"  /><div><strong>Balayage &amp; Gloss</strong><small>150 min</small></div><span class="tp">380 RON</span></label></div><div class="tpanel" id="p-nails" style="display:none;"><label class="tr"><input type="checkbox" class="s-cb" data-t="Manichiură semipermanentă" data-m="60" data-p="110"  /><div><strong>Manichiură semipermanentă</strong><small>60 min</small></div><span class="tp">110 RON</span></label><label class="tr"><input type="checkbox" class="s-cb" data-t="Întreținere gel" data-m="90" data-p="150"  /><div><strong>Întreținere gel</strong><small>90 min</small></div><span class="tp">150 RON</span></label><label class="tr"><input type="checkbox" class="s-cb" data-t="Pedichiură semipermanentă" data-m="60" data-p="135"  /><div><strong>Pedichiură semipermanentă</strong><small>60 min</small></div><span class="tp">135 RON</span></label></div><div class="tpanel" id="p-brows" style="display:none;"><label class="tr"><input type="checkbox" class="s-cb" data-t="Pensat &amp; stilizare sprâncene" data-m="25" data-p="50"  /><div><strong>Pensat &amp; stilizare sprâncene</strong><small>25 min</small></div><span class="tp">50 RON</span></label><label class="tr"><input type="checkbox" class="s-cb" data-t="Laminare sprâncene" data-m="45" data-p="130"  /><div><strong>Laminare sprâncene</strong><small>45 min</small></div><span class="tp">130 RON</span></label><label class="tr"><input type="checkbox" class="s-cb" data-t="Tratament facial hidratare" data-m="60" data-p="190"  /><div><strong>Tratament facial hidratare</strong><small>60 min</small></div><span class="tp">190 RON</span></label></div>
       </div>
-      <div class="tpanel" id="panel-hair" style="display:block;"><div class="tr"><div><strong>Tuns, spălat &amp; coafat lejer</strong><small>45 min</small></div><span class="tp">de la 120 RON</span></div><div class="tr"><div><strong>Vopsit rădăcină / integral</strong><small>90 min</small></div><span class="tp">de la 220 RON</span></div><div class="tr"><div><strong>Balayage &amp; Gloss profesional</strong><small>150 min</small></div><span class="tp">de la 380 RON</span></div><div class="tr"><div><strong>Coafat eveniment / bucle</strong><small>60 min</small></div><span class="tp">de la 150 RON</span></div></div><div class="tpanel" id="panel-nails" style="display:none;"><div class="tr"><div><strong>Manichiură cu ojă semipermanentă</strong><small>60 min</small></div><span class="tp">de la 110 RON</span></div><div class="tr"><div><strong>Întreținere unghii cu gel</strong><small>90 min</small></div><span class="tp">de la 150 RON</span></div><div class="tr"><div><strong>Pedichiură estetică semipermanentă</strong><small>60 min</small></div><span class="tp">de la 135 RON</span></div></div><div class="tpanel" id="panel-beauty" style="display:none;"><div class="tr"><div><strong>Pensat &amp; stilizare sprâncene</strong><small>25 min</small></div><span class="tp">de la 50 RON</span></div><div class="tr"><div><strong>Laminare sprâncene / gene</strong><small>45 min</small></div><span class="tp">de la 130 RON</span></div><div class="tr"><div><strong>Tratament facial de hidratare</strong><small>60 min</small></div><span class="tp">de la 190 RON</span></div></div>
-    </section>
 
-    <section class="book-sec">
-      <div class="book-grid">
-        <form id="sForm" style="display:grid; gap:12px;">
-          <h2 style="font-size:2.1rem; color:var(--plum); margin-bottom:4px;">Rezervă vizita ta</h2>
-          <input id="sName" type="text" placeholder="Nume / Name" required />
-          <input id="sWhen" type="text" placeholder="Ex: Sâmbătă dimineață" required />
-          <select id="sSrv"><option>Tuns &amp; Coafat</option><option>Vopsit / Balayage</option><option>Coafat ocazie / eveniment</option><option>Frizerie</option><option>Tratament păr / Alt serviciu</option></select>
-          <button type="submit" class="btn btn-plum" style="width:100%;">Programează pe WhatsApp</button>
-        </form>
-        <div style="background:var(--bg); padding:26px; display:grid; gap:14px; align-content:start;">
-          <div><small style="text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); font-size:0.74rem;">Locație</small><div style="font-weight:600;">Str. Aron Cotruș nr. 61A, Sector 1, București</div></div>
-          <div><small style="text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); font-size:0.74rem;">Telefon &amp; WhatsApp</small><div style="font-weight:600; color:var(--plum);">0787 359 502</div></div>
-          <a class="btn btn-out" href="https://www.google.com/maps/search/?api=1&query=Strada+Aron+Cotrus+61A+Sector+1+Bucuresti" target="_blank" rel="noopener">Google Maps →</a>
+      <aside class="bag">
+        <h2 style="font-size:1.75rem; color:var(--plum);">Programarea Ta</h2>
+        <div id="bagList" style="border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:12px 0; font-size:0.88rem; display:grid; gap:6px;"></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+          <span id="bagDur" style="color:var(--muted); font-size:0.84rem;"></span>
+          <span id="bagTot" class="serif" style="font-size:2.2rem; color:var(--plum);"></span>
         </div>
-      </div>
+        <input id="sDate" type="date" />
+        <input id="sName" type="text" placeholder="Numele tău / Ora preferată" />
+        <button type="button" id="waBtn" class="btn btn-plum" style="width:100%;">Trimite pe WhatsApp</button>
+        <button type="button" id="icsBtn" class="btn btn-out" style="width:100%;">Salvează în Calendar (.ICS)</button>
+      </aside>
     </section>
   </main>
 
-  <footer>Global Beauty Salon · Str. Aron Cotruș nr. 61A, Sector 1, București · 0787 359 502</footer>
-  <div class="mob">
-    <a class="btn btn-out" style="padding:10px;" href="tel:+40787359502">Sună</a>
-    <a class="btn btn-plum" style="padding:10px;" href="https://wa.me/40787359502?text=Bun%C4%83%20ziua%21%20A%C8%99%20dori%20o%20programare%20la%20Global%20Beauty%20Salon." target="_blank" rel="noopener">WhatsApp</a>
-  </div>
   <script>
-    document.querySelectorAll('.tbtn').forEach(function(b) {
-      b.addEventListener('click', function() {
-        document.querySelectorAll('.tbtn').forEach(function(x){x.classList.remove('active');});
-        b.classList.add('active');
-        document.querySelectorAll('.tpanel').forEach(function(p){p.style.display='none';});
-        document.getElementById('panel-' + b.dataset.tab).style.display = 'block';
+    (function() {
+      var curr = 'RON', dEl = document.getElementById('sDate');
+      dEl.value = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+      function st() {
+        var items = [], tot = 0, mins = 0;
+        document.querySelectorAll('.s-cb:checked').forEach(function(c) {
+          items.push({ t: c.dataset.t, p: Number(c.dataset.p) });
+          tot += Number(c.dataset.p); mins += Number(c.dataset.m);
+        });
+        return { items: items, tot: tot, mins: mins };
+      }
+      function draw() {
+        var s = st();
+        document.getElementById('bagList').innerHTML = s.items.map(function(i){ return '<div style="display:flex;justify-content:space-between;"><span>'+i.t+'</span><span>'+i.p+' '+curr+'</span></div>'; }).join('') || 'Selectează cel puțin un serviciu';
+        document.getElementById('bagDur').textContent = 'Durată totală: ~' + s.mins + ' min';
+        document.getElementById('bagTot').textContent = s.tot + ' ' + curr;
+      }
+      document.querySelectorAll('.tbtn').forEach(function(b){ b.addEventListener('click', function(){ document.querySelectorAll('.tbtn').forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); document.querySelectorAll('.tpanel').forEach(function(p){p.style.display='none';}); document.getElementById('p-'+b.dataset.tab).style.display='block'; }); });
+      document.querySelectorAll('.s-cb').forEach(function(c){ c.addEventListener('change', draw); });
+      document.getElementById('waBtn').addEventListener('click', function() {
+        var s = st(), who = document.getElementById('sName').value.trim() || 'Clientă';
+        var msg = 'Programare Global Beauty Salon: ' + who + ' | Data: ' + dEl.value + ' | Tratamente: ' + s.items.map(function(i){return i.t;}).join(', ') + ' (~' + s.mins + ' min, ' + s.tot + ' ' + curr + ')';
+        window.open('https://wa.me/40787359502?text=' + encodeURIComponent(msg), '_blank', 'noopener');
       });
-    });
-    document.getElementById('sForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      var msg = 'Bună ziua! Aș dori o programare la Global Beauty Salon. ' + document.getElementById('sName').value + ' — ' + document.getElementById('sSrv').value + ' (' + document.getElementById('sWhen').value + ').';
-      window.open('https://wa.me/40787359502?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    });
+      document.getElementById('icsBtn').addEventListener('click', function() {
+        var s = st(), d = dEl.value.replace(/-/g,'');
+        var ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:'+d+'T110000','SUMMARY:Programare Global Beauty Salon','LOCATION:Str. Aron Cotruș nr. 61A, Sector 1, București','DESCRIPTION:'+s.items.map(function(i){return i.t;}).join(', '),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); a.download = 'programare-global-beauty-salon.ics'; a.click();
+      });
+      draw();
+    })();
   </script>
 </body>
 </html>

@@ -4,11 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Velvet Bloom Beauty Studio — Hair Styling, Nails &amp; Aesthetics | Miami, FL</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#faf6f2; --surface:#ffffff; --plum:#4a1228; --blush:#ead6d1; --ink:#221319; --muted:#745b64; --line:#e8dcd6; }
+    :root { --bg:#faf6f2; --surface:#fff; --plum:#4a1228; --ink:#221319; --muted:#745b64; --line:#e8dcd6; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:'Plus Jakarta Sans', system-ui, sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
     h1,h2,.serif { font-family:'Cormorant Garamond', Georgia, serif; font-weight:500; }
@@ -17,50 +15,37 @@
 
     header { padding:20px 0; border-bottom:1px solid var(--line); }
     .nav { display:flex; justify-content:space-between; align-items:center; }
-    .brand { font-family:'Cormorant Garamond', serif; font-size:1.55rem; font-weight:600; color:var(--plum); letter-spacing:0.02em; }
+    .brand { font-family:'Cormorant Garamond', serif; font-size:1.55rem; font-weight:600; color:var(--plum); }
     .nav-btn { border:1px solid var(--plum); color:var(--plum); padding:8px 18px; border-radius:999px; font-size:0.84rem; font-weight:600; }
 
-    .hero { padding:56px 0 64px; }
+    .hero { padding:52px 0; }
     .hero-grid { display:grid; grid-template-columns:1fr; gap:36px; align-items:center; }
-    .loc-tag { font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-bottom:14px; display:block; }
-    h1 { font-size:clamp(2.6rem, 6vw, 4.4rem); line-height:1.02; color:var(--plum); margin-bottom:18px; }
-    .hero p { color:var(--muted); max-width:480px; margin-bottom:28px; font-size:1rem; }
-    .cta { display:flex; flex-wrap:wrap; gap:12px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; padding:13px 26px; border-radius:999px; font-size:0.88rem; font-weight:600; cursor:pointer; border:1px solid var(--plum); }
+    h1 { font-size:clamp(2.5rem, 6vw, 4.2rem); line-height:1.02; color:var(--plum); margin:12px 0 16px; }
+    .portrait { max-width:390px; width:100%; margin:0 auto; aspect-ratio:3/4; border:1px solid var(--plum); padding:10px; background:#fff; }
+    .portrait img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    .pkg-grid { display:grid; grid-template-columns:1fr; gap:26px; padding:48px 0 80px; border-top:1px solid var(--line); align-items:start; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 18px; }
+    .tbtn { background:transparent; border:1px solid var(--line); color:var(--muted); padding:8px 16px; border-radius:999px; font-size:0.84rem; font-weight:600; cursor:pointer; }
+    .tbtn.active { background:var(--plum); color:#fff; border-color:var(--plum); }
+    .tpanel { background:var(--surface); border:1px solid var(--line); }
+    .tr { display:flex; align-items:center; gap:14px; padding:18px 22px; border-bottom:1px solid var(--line); cursor:pointer; }
+    .tr:last-child { border-bottom:none; }
+    .tr input { accent-color:var(--plum); width:18px; height:18px; }
+    .tr div { flex:1; }
+    .tr strong { display:block; font-family:'Cormorant Garamond', serif; font-size:1.32rem; }
+    .tr small { color:var(--muted); font-size:0.8rem; }
+    .tp { color:var(--plum); font-weight:600; white-space:nowrap; }
+
+    .bag { background:var(--surface); border:1px solid var(--plum); padding:28px; position:sticky; top:20px; display:grid; gap:12px; }
+    input[type="text"], input[type="date"] { width:100%; padding:10px 12px; border:1px solid var(--line); background:var(--bg); font-family:inherit; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 22px; border-radius:999px; font-size:0.86rem; font-weight:600; cursor:pointer; border:1px solid var(--plum); }
     .btn-plum { background:var(--plum); color:#fff; }
     .btn-out { background:transparent; color:var(--plum); }
 
-    .portrait {
-      max-width:420px; width:100%; margin:0 auto; aspect-ratio:3/4; overflow:hidden;
-      border:1px solid var(--plum); padding:10px; background:#fff;
-    }
-    .portrait img { width:100%; height:100%; object-fit:cover; display:block; }
-
-    .menu-sec { padding:64px 0; border-top:1px solid var(--line); }
-    .menu-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:18px; margin-bottom:28px; }
-    .menu-head h2 { font-size:clamp(2.1rem, 4.5vw, 3rem); color:var(--plum); }
-    .tabs { display:flex; flex-wrap:wrap; gap:8px; }
-    .tbtn { background:transparent; border:1px solid var(--line); color:var(--muted); padding:9px 18px; border-radius:999px; font-size:0.86rem; font-weight:600; cursor:pointer; }
-    .tbtn.active { background:var(--plum); color:#fff; border-color:var(--plum); }
-
-    .tpanel { background:var(--surface); border:1px solid var(--line); }
-    .tr { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:22px 26px; border-bottom:1px solid var(--line); }
-    .tr:last-child { border-bottom:none; }
-    .tr strong { display:block; font-family:'Cormorant Garamond', serif; font-size:1.38rem; color:var(--ink); }
-    .tr small { color:var(--muted); font-size:0.82rem; }
-    .tp { color:var(--plum); font-weight:600; white-space:nowrap; }
-
-    .book-sec { padding:60px 0 80px; border-top:1px solid var(--line); }
-    .book-grid { display:grid; grid-template-columns:1fr; gap:30px; background:var(--surface); border:1px solid var(--line); padding:32px; }
-    input, select { width:100%; padding:12px 14px; border:1px solid var(--line); background:var(--bg); font-family:inherit; font-size:0.92rem; }
-    footer { border-top:1px solid var(--line); padding:26px 20px 80px; text-align:center; color:var(--muted); font-size:0.82rem; }
-    .mob { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:10px 14px; display:grid; grid-template-columns:1fr 1fr; gap:10px; z-index:60; }
-
-    @media (min-width:820px) {
+    @media (min-width:860px) {
       .hero-grid { grid-template-columns:1.15fr 0.85fr; }
-      .book-grid { grid-template-columns:1.15fr 0.85fr; padding:44px; }
-      .mob { display:none; }
-      footer { padding-bottom:32px; }
+      .pkg-grid { grid-template-columns:1.3fr 0.7fr; }
     }
   </style>
 </head>
@@ -76,65 +61,73 @@
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <span class="loc-tag">2210 Coral Way, Miami, FL</span>
+          <span style="font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted);">2210 Coral Way, Miami, FL</span>
           <h1><em>Effortless Hair Color, Gel Nails &amp; Skincare Under One Roof.</em></h1>
-          <p>Balayage, blowouts, builder gel manicures, and glow facials — book your slot directly on WhatsApp.</p>
-          <div class="cta">
-            <a class="btn btn-plum" href="https://wa.me/13055550188?text=Hi%21%20I%27d%20like%20to%20book%20an%20appointment%20at%20Velvet%20Bloom%20Beauty%20Studio." target="_blank" rel="noopener">Book on WhatsApp</a>
-            <a class="btn btn-out" href="tel:+13055550188">Call · (305) 555-0188</a>
+          <p style="color:var(--muted); max-width:480px; margin-bottom:24px;">Balayage, blowouts, builder gel manicures, and glow facials — book your slot directly on WhatsApp.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a class="btn btn-plum" href="#pachet">Configurează Programarea ↓</a>
+            <a class="btn btn-out" href="https://www.google.com/maps/search/?api=1&query=2210+Coral+Way+Miami+FL" target="_blank" rel="noopener">Google Maps →</a>
           </div>
         </div>
-        <div class="portrait">
-          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85" alt="Velvet Bloom Beauty Studio" />
-        </div>
+        <div class="portrait"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85" alt="Velvet Bloom Beauty Studio" /></div>
       </div>
     </section>
 
-    <section class="menu-sec">
-      <div class="menu-head">
-        <h2>Treatment Menu</h2>
-        <div class="tabs"><button type="button" class="tbtn active" data-tab="hair">Hair &amp; Color</button><button type="button" class="tbtn" data-tab="nails">Nails &amp; Gel</button><button type="button" class="tbtn" data-tab="beauty">Brows &amp; Skincare</button></div>
+    <section id="pachet" class="pkg-grid">
+      <div>
+        <h2 style="font-size:2.3rem; color:var(--plum);">Creează Pachetul Tău</h2>
+        <p style="color:var(--muted); font-size:0.92rem;">Bifează unul sau mai multe tratamente — calculăm automat durata totală și prețul estimativ.</p>
+        <div class="tabs"><button type="button" class="tbtn active" data-tab="hair">Hair &amp; Color</button><button type="button" class="tbtn" data-tab="nails">Nails &amp; Gel</button><button type="button" class="tbtn" data-tab="brows">Brows &amp; Facial</button></div>
+        <div class="tpanel" id="p-hair" style="display:block;"><label class="tr"><input type="checkbox" class="s-cb" data-t="Signature Cut &amp; Blowout" data-m="60" data-p="75" checked /><div><strong>Signature Cut &amp; Blowout</strong><small>60 min</small></div><span class="tp">75 USD</span></label><label class="tr"><input type="checkbox" class="s-cb" data-t="Single-Process Color" data-m="90" data-p="125"  /><div><strong>Single-Process Color</strong><small>90 min</small></div><span class="tp">125 USD</span></label><label class="tr"><input type="checkbox" class="s-cb" data-t="Dimensional Balayage" data-m="150" data-p="195"  /><div><strong>Dimensional Balayage</strong><small>150 min</small></div><span class="tp">195 USD</span></label></div><div class="tpanel" id="p-nails" style="display:none;"><label class="tr"><input type="checkbox" class="s-cb" data-t="Builder Gel Manicure" data-m="60" data-p="55"  /><div><strong>Builder Gel Manicure</strong><small>60 min</small></div><span class="tp">55 USD</span></label><label class="tr"><input type="checkbox" class="s-cb" data-t="Gel-X Extensions" data-m="75" data-p="80"  /><div><strong>Gel-X Extensions</strong><small>75 min</small></div><span class="tp">80 USD</span></label><label class="tr"><input type="checkbox" class="s-cb" data-t="Spa Gel Pedicure" data-m="55" data-p="65"  /><div><strong>Spa Gel Pedicure</strong><small>55 min</small></div><span class="tp">65 USD</span></label></div><div class="tpanel" id="p-brows" style="display:none;"><label class="tr"><input type="checkbox" class="s-cb" data-t="Brow Sculpt &amp; Tint" data-m="30" data-p="40"  /><div><strong>Brow Sculpt &amp; Tint</strong><small>30 min</small></div><span class="tp">40 USD</span></label><label class="tr"><input type="checkbox" class="s-cb" data-t="Brow Lamination + Lift" data-m="60" data-p="95"  /><div><strong>Brow Lamination + Lift</strong><small>60 min</small></div><span class="tp">95 USD</span></label><label class="tr"><input type="checkbox" class="s-cb" data-t="Hydrating Glow Facial" data-m="60" data-p="110"  /><div><strong>Hydrating Glow Facial</strong><small>60 min</small></div><span class="tp">110 USD</span></label></div>
       </div>
-      <div class="tpanel" id="panel-hair" style="display:block;"><div class="tr"><div><strong>Signature Cut &amp; Blowout</strong><small>60 min</small></div><span class="tp">from $75</span></div><div class="tr"><div><strong>Single-Process Color &amp; Gloss</strong><small>90 min</small></div><span class="tp">from $125</span></div><div class="tr"><div><strong>Dimensional Balayage</strong><small>150 min</small></div><span class="tp">from $195</span></div><div class="tr"><div><strong>Event Blowout &amp; Waves</strong><small>45 min</small></div><span class="tp">from $65</span></div></div><div class="tpanel" id="panel-nails" style="display:none;"><div class="tr"><div><strong>Russian / Builder Gel Manicure</strong><small>60 min</small></div><span class="tp">from $55</span></div><div class="tr"><div><strong>Gel-X Extensions</strong><small>75 min</small></div><span class="tp">from $80</span></div><div class="tr"><div><strong>Spa Gel Pedicure</strong><small>55 min</small></div><span class="tp">from $65</span></div></div><div class="tpanel" id="panel-beauty" style="display:none;"><div class="tr"><div><strong>Brow Sculpt &amp; Tint</strong><small>30 min</small></div><span class="tp">from $40</span></div><div class="tr"><div><strong>Brow Lamination + Lash Lift</strong><small>60 min</small></div><span class="tp">from $95</span></div><div class="tr"><div><strong>Hydrating Glow Facial</strong><small>60 min</small></div><span class="tp">from $110</span></div></div>
-    </section>
 
-    <section class="book-sec">
-      <div class="book-grid">
-        <form id="sForm" style="display:grid; gap:12px;">
-          <h2 style="font-size:2.1rem; color:var(--plum); margin-bottom:4px;">Request an Appointment</h2>
-          <input id="sName" type="text" placeholder="Nume / Name" required />
-          <input id="sWhen" type="text" placeholder="e.g. Saturday morning" required />
-          <select id="sSrv"><option>Haircut &amp; Blowout</option><option>Balayage / Color</option><option>Gel Manicure / Pedicure</option><option>Facial / Brows</option></select>
-          <button type="submit" class="btn btn-plum" style="width:100%;">Book on WhatsApp</button>
-        </form>
-        <div style="background:var(--bg); padding:26px; display:grid; gap:14px; align-content:start;">
-          <div><small style="text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); font-size:0.74rem;">Locație</small><div style="font-weight:600;">2210 Coral Way, Miami, FL</div></div>
-          <div><small style="text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); font-size:0.74rem;">Telefon &amp; WhatsApp</small><div style="font-weight:600; color:var(--plum);">(305) 555-0188</div></div>
-          <a class="btn btn-out" href="https://www.google.com/maps/search/?api=1&query=2210+Coral+Way+Miami+FL" target="_blank" rel="noopener">Google Maps →</a>
+      <aside class="bag">
+        <h2 style="font-size:1.75rem; color:var(--plum);">Programarea Ta</h2>
+        <div id="bagList" style="border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:12px 0; font-size:0.88rem; display:grid; gap:6px;"></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+          <span id="bagDur" style="color:var(--muted); font-size:0.84rem;"></span>
+          <span id="bagTot" class="serif" style="font-size:2.2rem; color:var(--plum);"></span>
         </div>
-      </div>
+        <input id="sDate" type="date" />
+        <input id="sName" type="text" placeholder="Numele tău / Ora preferată" />
+        <button type="button" id="waBtn" class="btn btn-plum" style="width:100%;">Trimite pe WhatsApp</button>
+        <button type="button" id="icsBtn" class="btn btn-out" style="width:100%;">Salvează în Calendar (.ICS)</button>
+      </aside>
     </section>
   </main>
 
-  <footer>Velvet Bloom Beauty Studio · 2210 Coral Way, Miami, FL · (305) 555-0188</footer>
-  <div class="mob">
-    <a class="btn btn-out" style="padding:10px;" href="tel:+13055550188">Sună</a>
-    <a class="btn btn-plum" style="padding:10px;" href="https://wa.me/13055550188?text=Hi%21%20I%27d%20like%20to%20book%20an%20appointment%20at%20Velvet%20Bloom%20Beauty%20Studio." target="_blank" rel="noopener">WhatsApp</a>
-  </div>
   <script>
-    document.querySelectorAll('.tbtn').forEach(function(b) {
-      b.addEventListener('click', function() {
-        document.querySelectorAll('.tbtn').forEach(function(x){x.classList.remove('active');});
-        b.classList.add('active');
-        document.querySelectorAll('.tpanel').forEach(function(p){p.style.display='none';});
-        document.getElementById('panel-' + b.dataset.tab).style.display = 'block';
+    (function() {
+      var curr = 'USD', dEl = document.getElementById('sDate');
+      dEl.value = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+      function st() {
+        var items = [], tot = 0, mins = 0;
+        document.querySelectorAll('.s-cb:checked').forEach(function(c) {
+          items.push({ t: c.dataset.t, p: Number(c.dataset.p) });
+          tot += Number(c.dataset.p); mins += Number(c.dataset.m);
+        });
+        return { items: items, tot: tot, mins: mins };
+      }
+      function draw() {
+        var s = st();
+        document.getElementById('bagList').innerHTML = s.items.map(function(i){ return '<div style="display:flex;justify-content:space-between;"><span>'+i.t+'</span><span>'+i.p+' '+curr+'</span></div>'; }).join('') || 'Selectează cel puțin un serviciu';
+        document.getElementById('bagDur').textContent = 'Durată totală: ~' + s.mins + ' min';
+        document.getElementById('bagTot').textContent = s.tot + ' ' + curr;
+      }
+      document.querySelectorAll('.tbtn').forEach(function(b){ b.addEventListener('click', function(){ document.querySelectorAll('.tbtn').forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); document.querySelectorAll('.tpanel').forEach(function(p){p.style.display='none';}); document.getElementById('p-'+b.dataset.tab).style.display='block'; }); });
+      document.querySelectorAll('.s-cb').forEach(function(c){ c.addEventListener('change', draw); });
+      document.getElementById('waBtn').addEventListener('click', function() {
+        var s = st(), who = document.getElementById('sName').value.trim() || 'Clientă';
+        var msg = 'Programare Velvet Bloom Beauty Studio: ' + who + ' | Data: ' + dEl.value + ' | Tratamente: ' + s.items.map(function(i){return i.t;}).join(', ') + ' (~' + s.mins + ' min, ' + s.tot + ' ' + curr + ')';
+        window.open('https://wa.me/13055550188?text=' + encodeURIComponent(msg), '_blank', 'noopener');
       });
-    });
-    document.getElementById('sForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      var msg = 'Hi! I'd like to book an appointment at Velvet Bloom Beauty Studio. ' + document.getElementById('sName').value + ' — ' + document.getElementById('sSrv').value + ' (' + document.getElementById('sWhen').value + ').';
-      window.open('https://wa.me/13055550188?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    });
+      document.getElementById('icsBtn').addEventListener('click', function() {
+        var s = st(), d = dEl.value.replace(/-/g,'');
+        var ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:'+d+'T110000','SUMMARY:Programare Velvet Bloom Beauty Studio','LOCATION:2210 Coral Way, Miami, FL','DESCRIPTION:'+s.items.map(function(i){return i.t;}).join(', '),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); a.download = 'programare-beauty-salon.ics'; a.click();
+      });
+      draw();
+    })();
   </script>
 </body>
 </html>

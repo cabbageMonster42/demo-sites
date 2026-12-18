@@ -8,143 +8,73 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #0b0c0e; --panel: #121418; --line: #272b33;
-      --text: #f4f5f7; --muted: #8b92a1; --accent: #ff5c00; --accent-t: #0a0a0a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-    a { color: inherit; text-decoration: none; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .disp { font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: 0.02em; }
+    :root { --bg:#0b0c0e; --panel:#121419; --line:#262a33; --text:#f3f4f6; --muted:#8c93a3; --acc:#ff5c00; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Inter', system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .mono { font-family:'JetBrains Mono', monospace; }
+    .disp { font-family:'Bebas Neue', Impact, sans-serif; letter-spacing:0.02em; }
+    a { color:inherit; text-decoration:none; }
 
-    /* Top telemetry bar */
-    .topbar {
-      border-bottom: 1px solid var(--line); background: #07080a;
-      font-size: 0.74rem; color: var(--muted); padding: 8px 20px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-    }
-    .live-dot { display: inline-block; width: 7px; height: 7px; background: #22c55e; border-radius: 50%; margin-right: 6px; }
+    .topbar { background:#060709; border-bottom:1px solid var(--line); padding:8px 22px; font-size:0.74rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    header { position:sticky; top:0; z-index:50; background:rgba(11,12,14,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+    .nav { max-width:1220px; margin:0 auto; padding:0 22px; height:64px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-size:1.8rem; display:flex; align-items:center; gap:10px; }
+    .brand-bar { width:6px; height:24px; background:var(--acc); transform:skewX(-16deg); }
+    .nav-cta { background:var(--acc); color:#0a0a0a; padding:9px 16px; font-weight:700; font-size:0.82rem; }
 
-    header {
-      position: sticky; top: 0; z-index: 50; background: rgba(11,12,14,0.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav { max-width: 1200px; margin: 0 auto; padding: 0 22px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { font-size: 1.75rem; line-height: 1; display: flex; align-items: center; gap: 10px; }
-    .brand-bar { width: 6px; height: 24px; background: var(--accent); transform: skewX(-16deg); }
-    .nav-cta {
-      background: var(--accent); color: var(--accent-t); padding: 9px 16px;
-      font-weight: 700; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase;
-    }
+    .hero { display:grid; grid-template-columns:1fr; border-bottom:1px solid var(--line); }
+    .hero-l { padding:46px 22px; max-width:660px; margin:0 auto; width:100%; }
+    .kicker { display:inline-block; border:1px solid var(--acc); color:var(--acc); padding:4px 10px; font-size:0.72rem; letter-spacing:0.1em; margin-bottom:16px; }
+    h1 { font-size:clamp(3rem, 7.5vw, 5rem); line-height:0.94; margin-bottom:16px; }
+    .hero-l p { color:var(--muted); max-width:500px; margin-bottom:26px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 20px; font-weight:700; font-size:0.84rem; letter-spacing:0.05em; text-transform:uppercase; border:1px solid var(--line); cursor:pointer; }
+    .btn-acc { background:var(--acc); color:#0a0a0a; border-color:var(--acc); }
+    .btn-dark { background:var(--panel); color:var(--text); }
+    .hero-r { position:relative; min-height:280px; background:#000; border-top:1px solid var(--line); overflow:hidden; }
+    .hero-r img { width:100%; height:100%; object-fit:cover; opacity:0.75; display:block; }
 
-    /* Split full-bleed hero */
-    .hero {
-      display: grid; grid-template-columns: 1fr; border-bottom: 1px solid var(--line);
-    }
-    .hero-left {
-      padding: 48px 22px 44px; max-width: 680px; margin: 0 auto; width: 100%;
-    }
-    .kicker {
-      display: inline-block; border: 1px solid var(--accent); color: var(--accent);
-      padding: 4px 10px; font-size: 0.72rem; letter-spacing: 0.1em; margin-bottom: 18px;
-    }
-    h1 {
-      font-size: clamp(3rem, 8vw, 5.2rem); line-height: 0.94; margin-bottom: 18px; text-transform: uppercase;
-    }
-    .hero-sub { color: var(--muted); font-size: 1rem; max-width: 500px; margin-bottom: 28px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 14px 22px; font-weight: 700; font-size: 0.86rem; letter-spacing: 0.05em; text-transform: uppercase;
-      border: 1px solid var(--line); cursor: pointer; transition: all .15s ease;
-    }
-    .btn-acc { background: var(--accent); color: var(--accent-t); border-color: var(--accent); }
-    .btn-acc:hover { filter: brightness(1.08); }
-    .btn-dark { background: var(--panel); color: var(--text); }
-    .btn-dark:hover { border-color: var(--accent); color: var(--accent); }
+    .wrap { max-width:1220px; margin:0 auto; padding:54px 22px; }
+    .app-grid { display:grid; grid-template-columns:1fr; gap:24px; align-items:start; }
+    .sec-tag { color:var(--acc); font-size:0.76rem; letter-spacing:0.12em; margin-bottom:14px; display:block; }
 
-    .hero-right {
-      position: relative; min-height: 300px; background: #000; overflow: hidden; border-top: 1px solid var(--line);
-    }
-    .hero-right img { width: 100%; height: 100%; object-fit: cover; opacity: 0.78; filter: contrast(1.08) saturate(0.9); display: block; }
-    .hero-stamp {
-      position: absolute; bottom: 18px; left: 18px; background: rgba(11,12,14,0.88);
-      border-left: 3px solid var(--accent); padding: 10px 14px; font-size: 0.78rem;
-    }
+    .srv-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin-bottom:26px; }
+    .srv-opt { display:flex; gap:12px; background:var(--panel); border:1px solid var(--line); padding:16px; cursor:pointer; transition:border-color .14s; }
+    .srv-opt:has(input:checked) { border-color:var(--acc); background:#181615; }
+    .srv-opt input { accent-color:var(--acc); width:18px; height:18px; margin-top:2px; flex-shrink:0; }
+    .srv-body { flex:1; }
+    .srv-top { display:flex; justify-content:space-between; gap:8px; margin-bottom:4px; font-size:0.94rem; }
+    .srv-p { color:var(--acc); font-size:0.84rem; white-space:nowrap; }
+    .srv-body p { color:var(--muted); font-size:0.82rem; margin-bottom:6px; }
+    .srv-dur { font-size:0.74rem; color:#64748b; }
 
-    /* Marquee */
-    .marquee {
-      overflow: hidden; border-bottom: 1px solid var(--line); background: var(--accent); color: var(--accent-t);
-      padding: 9px 0; white-space: nowrap; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.08em;
-    }
-    .marquee-inner { display: inline-block; animation: scroll 28s linear infinite; }
-    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .panel { background:var(--panel); border:1px solid var(--line); padding:22px; margin-bottom:20px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .sz-btn, .slot-btn { background:var(--bg); color:var(--text); border:1px solid var(--line); padding:9px 13px; font-family:'JetBrains Mono', monospace; font-size:0.78rem; cursor:pointer; }
+    .sz-btn.active, .slot-btn.active { background:var(--acc); color:#0a0a0a; border-color:var(--acc); font-weight:700; }
 
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 60px 22px; }
-    .sec-label { color: var(--accent); font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
-    h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 0.98; margin-bottom: 24px; text-transform: uppercase; }
+    .f-row { display:grid; grid-template-columns:1fr; gap:12px; margin-top:14px; }
+    input[type="text"], input[type="date"] { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--line); padding:11px 13px; font-family:inherit; font-size:0.92rem; }
+    input:focus { outline:none; border-color:var(--acc); }
 
-    /* Asymmetric Bento */
-    .bento { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-    .bento-card { background: var(--panel); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
-    .bento-card:hover { background: #171a20; }
-    .bento-num { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 0.82rem; }
-    .bento-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.75rem; letter-spacing: 0.03em; }
-    .bento-card p { color: var(--muted); font-size: 0.92rem; max-width: 480px; }
+    .receipt { background:#07080a; border:1px solid var(--acc); padding:26px; position:sticky; top:84px; }
+    .r-list { border-top:1px dashed var(--line); border-bottom:1px dashed var(--line); padding:14px 0; margin:14px 0; display:grid; gap:8px; font-size:0.86rem; }
+    .r-line { display:flex; justify-content:space-between; gap:10px; }
+    .r-total { font-family:'Bebas Neue', sans-serif; font-size:3.2rem; line-height:1; color:var(--acc); }
+    footer { border-top:1px solid var(--line); padding:26px 22px 80px; text-align:center; color:var(--muted); font-size:0.8rem; }
 
-    /* Estimator */
-    .est-box {
-      border: 1px solid var(--line); background: var(--panel);
-      display: grid; grid-template-columns: 1fr;
-    }
-    .est-controls { padding: 30px; display: grid; gap: 22px; }
-    .est-group-lbl { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; display: block; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip, .chip-srv {
-      background: var(--bg); color: var(--text); border: 1px solid var(--line);
-      padding: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; cursor: pointer;
-    }
-    .chip.active, .chip-srv.active { background: var(--accent); color: var(--accent-t); border-color: var(--accent); font-weight: 700; }
-    .est-summary {
-      background: #08090b; padding: 30px; border-top: 1px solid var(--line);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
-    }
-    .est-total { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; line-height: 0.95; color: var(--accent); }
-    .est-meta { color: var(--muted); font-size: 0.84rem; }
-
-    /* Footer / Location */
-    .loc-grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-    .loc-cell { background: var(--panel); padding: 24px; }
-    .loc-cell small { display: block; color: var(--muted); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
-    footer { border-top: 1px solid var(--line); padding: 26px 22px 80px; text-align: center; color: var(--muted); font-size: 0.8rem; }
-
-    .mob-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-      display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line);
-    }
-    .mob-bar a { padding: 14px; text-align: center; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
-
-    @media (min-width: 860px) {
-      .hero { grid-template-columns: 1.05fr 0.95fr; min-height: 540px; }
-      .hero-left { padding: 72px 44px; margin: 0 0 0 auto; }
-      .hero-right { border-top: none; border-left: 1px solid var(--line); }
-      .bento { grid-template-columns: repeat(3, 1fr); }
-      .bento-card.wide { grid-column: span 2; }
-      .est-box { grid-template-columns: 1.35fr 0.65fr; }
-      .est-summary { border-top: none; border-left: 1px solid var(--line); }
-      .loc-grid { grid-template-columns: repeat(3, 1fr); }
-      .mob-bar { display: none; }
-      footer { padding-bottom: 28px; }
+    @media (min-width:920px) {
+      .hero { grid-template-columns:1.05fr 0.95fr; min-height:460px; }
+      .hero-l { padding:64px 42px; margin:0 0 0 auto; }
+      .hero-r { border-top:none; border-left:1px solid var(--line); }
+      .app-grid { grid-template-columns:1.4fr 0.6fr; }
+      .f-row { grid-template-columns:1fr 1fr 1fr; }
+      footer { padding-bottom:28px; }
     }
   </style>
 </head>
 <body>
-  <div class="topbar mono">
-    <span><span class="live-dot"></span>L–V 08:30–18:30 · SÂM 09:00–14:00</span>
-    <span>Șos. Uverturii nr. 108, Sector 6, București</span>
-  </div>
+  <div class="topbar mono"><span>L–V 08:30–18:30 · SÂM 09:00–14:00</span><span>Șos. Uverturii nr. 108, Sector 6, București</span></div>
   <header>
     <div class="nav">
       <a href="#" class="brand disp"><span class="brand-bar"></span>Rusu Cars</a>
@@ -153,131 +83,166 @@
   </header>
 
   <section class="hero">
-    <div class="hero-left">
-      <span class="kicker mono">ATELIER AUTO · SECTOR 6, BUCUREȘTI</span>
+    <div class="hero-l">
+      <span class="kicker mono">PROGRAMARE ONLINE & ESTIMATOR · SECTOR 6, BUCUREȘTI</span>
       <h1 class="disp">Vulcanizare, Jante &amp; Mecanică Auto fără timp pierdut în Sector 6.</h1>
-      <p class="hero-sub">Schimb anvelope, echilibrare computerizată, îndreptat jante din aliaj, reglaj direcție și mecanică auto rapidă pe Șos. Uverturii.</p>
-      <div class="btn-row">
-        <a class="btn btn-acc" href="tel:+40726175318">SUNĂ ACUM · 0726 175 318</a>
-        <a class="btn btn-dark" href="https://wa.me/40726175318?text=Bun%C4%83%20ziua%21%20A%C8%99%20dori%20o%20programare%20la%20Rusu%20Cars." target="_blank" rel="noopener">WHATSAPP RAPID</a>
+      <p>Schimb anvelope, echilibrare computerizată, îndreptat jante din aliaj, reglaj direcție și mecanică auto rapidă pe Șos. Uverturii.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <a class="btn btn-acc" href="#app">PROGRAMEAZĂ ONLINE ↓</a>
         <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Soseaua+Uverturii+108+Sector+6+Bucuresti" target="_blank" rel="noopener">GOOGLE MAPS →</a>
       </div>
     </div>
-    <div class="hero-right">
-      <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1400&q=85" alt="Rusu Cars" />
-      <div class="hero-stamp mono">
-        <div style="color:var(--accent); font-weight:700;">RUSU CARS</div>
-        <div style="color:var(--muted);">Șos. Uverturii nr. 108, Sector 6, București</div>
-      </div>
-    </div>
+    <div class="hero-r"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1400&q=85" alt="Rusu Cars" /></div>
   </section>
 
-  <div class="marquee mono">
-    <div class="marquee-inner">VULCANIZARE · ECHILIBRARE COMPUTERIZATĂ · ÎNDREPTAT JANTE ALIAJ · REGLAJ DIRECȚIE · MECANICĂ RAPIDĂ · FĂRĂ COZI · VULCANIZARE · ECHILIBRARE COMPUTERIZATĂ · ÎNDREPTAT JANTE ALIAJ · REGLAJ DIRECȚIE · MECANICĂ RAPIDĂ · FĂRĂ COZI · </div>
-  </div>
+  <main class="wrap" id="app">
+    <div class="app-grid">
+      <div>
+        <span class="sec-tag mono">01 // SELECTEAZĂ SERVICIILE & DIMENSIUNEA ROȚILOR</span>
+        <div class="srv-grid">          <label class="srv-opt">
+            <input type="checkbox" class="srv-cb" data-id="schimb" data-title="Schimb 4 anvelope + echilibrare" data-price="170" data-min="30" checked />
+            <div class="srv-body">
+              <div class="srv-top"><strong>Schimb 4 anvelope + echilibrare</strong><span class="mono srv-p">170 RON</span></div>
+              <p>Montaj, demontaj, echilibrare computerizată &amp; strângere la cuplu</p>
+              <span class="mono srv-dur">~30 min</span>
+            </div>
+          </label>          <label class="srv-opt">
+            <input type="checkbox" class="srv-cb" data-id="pana" data-title="Reparație pană (1 roată)" data-price="50" data-min="15"  />
+            <div class="srv-body">
+              <div class="srv-top"><strong>Reparație pană (1 roată)</strong><span class="mono srv-p">50 RON</span></div>
+              <p>Petic la rece / șnur profesional + verificare valvă</p>
+              <span class="mono srv-dur">~15 min</span>
+            </div>
+          </label>          <label class="srv-opt">
+            <input type="checkbox" class="srv-cb" data-id="janta" data-title="Îndreptat jantă aliaj (per buc.)" data-price="120" data-min="35"  />
+            <div class="srv-body">
+              <div class="srv-top"><strong>Îndreptat jantă aliaj (per buc.)</strong><span class="mono srv-p">120 RON</span></div>
+              <p>Roluit și îndreptat jante lovite pentru eliminarea vibrațiilor</p>
+              <span class="mono srv-dur">~35 min</span>
+            </div>
+          </label>          <label class="srv-opt">
+            <input type="checkbox" class="srv-cb" data-id="directie" data-title="Reglaj direcție / geometrie 3D" data-price="160" data-min="40"  />
+            <div class="srv-body">
+              <div class="srv-top"><strong>Reglaj direcție / geometrie 3D</strong><span class="mono srv-p">160 RON</span></div>
+              <p>Aliniere precisă față/spate pentru uzură uniformă</p>
+              <span class="mono srv-dur">~40 min</span>
+            </div>
+          </label>          <label class="srv-opt">
+            <input type="checkbox" class="srv-cb" data-id="revizie" data-title="Revizie ulei + filtre (manoperă)" data-price="180" data-min="45"  />
+            <div class="srv-body">
+              <div class="srv-top"><strong>Revizie ulei + filtre (manoperă)</strong><span class="mono srv-p">180 RON</span></div>
+              <p>Schimb ulei motor, filtru ulei, aer, polen &amp; verificare rampe</p>
+              <span class="mono srv-dur">~45 min</span>
+            </div>
+          </label>          <label class="srv-opt">
+            <input type="checkbox" class="srv-cb" data-id="frane" data-title="Schimb plăcuțe frână (punte)" data-price="150" data-min="40"  />
+            <div class="srv-body">
+              <div class="srv-top"><strong>Schimb plăcuțe frână (punte)</strong><span class="mono srv-p">150 RON</span></div>
+              <p>Curățare etrieri, gresare culise și verificare discuri</p>
+              <span class="mono srv-dur">~40 min</span>
+            </div>
+          </label></div>
 
-  <main class="wrap">
-    <div class="sec-label mono">01 // Vulcanizare, Jante &amp; Mecanică Auto</div>
-    <h2 class="disp">Rusu Cars — CAPABILITĂȚI</h2>
-    <div class="bento">
-        <article class="bento-card wide">
-          <div class="bento-num">01</div>
-          <h3>Vulcanizare &amp; Schimb Anvelope</h3>
-          <p>Montat și demontat anvelope vară, iarnă sau all-season, reparații pană, valve noi și presiune verificată.</p>
-        </article>
-        <article class="bento-card">
-          <div class="bento-num">02</div>
-          <h3>Îndreptat Jante Aliaj</h3>
-          <p>Roluit și îndreptat jante lovite în gropi sau borduri pentru eliminarea vibrațiilor din volan.</p>
-        </article>
-        <article class="bento-card">
-          <div class="bento-num">03</div>
-          <h3>Echilibrare &amp; Reglaj Direcție</h3>
-          <p>Echilibrare computerizată și geometrie roți pentru stabilitate maximă și uzură uniformă.</p>
-        </article>
-        <article class="bento-card wide">
-          <div class="bento-num">04</div>
-          <h3>Mecanică Auto &amp; Revizii</h3>
-          <p>Schimb ulei și filtre, frâne, suspensie, articulații și verificări tehnice transparente.</p>
-        </article>
-    </div>
-
-    <div style="height:64px;"></div>
-
-    <div class="sec-label mono">02 // ESTIMATOR RAPID TARIF</div>
-    <h2 class="disp">ESTIMATOR RAPID TARIF</h2>
-    <p style="color:var(--muted); margin-bottom:22px; max-width:560px;">Alege dimensiunea roților și serviciul — vezi prețul orientativ și trimite direct pe WhatsApp.</p>
-    <div class="est-box">
-      <div class="est-controls">
-        <div>
-          <span class="est-group-lbl mono">1. Dimensiune roți / Wheel Size</span>
-          <div class="chips" id="sizeChips"><button type="button" class="chip" data-price="150" data-label="R14–R15">R14–R15</button><button type="button" class="chip active" data-price="170" data-label="R16">R16</button><button type="button" class="chip" data-price="190" data-label="R17">R17</button><button type="button" class="chip" data-price="220" data-label="R18–R19">R18–R19</button><button type="button" class="chip" data-price="260" data-label="R20+ / SUV">R20+ / SUV</button></div>
+        <div class="panel">
+          <div class="mono" style="font-size:0.76rem; color:var(--muted);">DIMENSIUNE ROȚI / WHEEL SIZE (ajustează tariful de vulcanizare)</div>
+          <div class="chips" id="szChips"><button type="button" class="sz-btn" data-add="0" data-lbl="R14–R15">R14–R15</button><button type="button" class="sz-btn active" data-add="20" data-lbl="R16">R16</button><button type="button" class="sz-btn" data-add="40" data-lbl="R17">R17</button><button type="button" class="sz-btn" data-add="70" data-lbl="R18–R19">R18–R19</button><button type="button" class="sz-btn" data-add="110" data-lbl="R20+ / SUV">R20+ / SUV</button></div>
         </div>
-        <div>
-          <span class="est-group-lbl mono">2. Serviciu / Service</span>
-          <div class="chips" id="srvChips"><button type="button" class="chip-srv active" data-delta="0" data-label="Schimb + echilibrare (4 roți)">Schimb + echilibrare (4 roți)</button><button type="button" class="chip-srv" data-delta="-105" data-label="Doar reparație pană (1 roată)">Doar reparație pană (1 roată)</button><button type="button" class="chip-srv" data-delta="120" data-label="+ Îndreptat jantă aliaj">+ Îndreptat jantă aliaj</button><button type="button" class="chip-srv" data-delta="150" data-label="+ Reglaj direcție / geometrie">+ Reglaj direcție / geometrie</button></div>
+
+        <span class="sec-tag mono">02 // ALEGE ZIUA, ORA & DETALIILE MAȘINII</span>
+        <div class="panel">
+          <div class="mono" style="font-size:0.76rem; color:var(--muted);">INTERVAL ORAR DISPONIBIL</div>
+          <div class="chips" id="slotChips"><button type="button" class="slot-btn" data-slot="09:00">09:00</button><button type="button" class="slot-btn" data-slot="10:00">10:00</button><button type="button" class="slot-btn active" data-slot="11:30">11:30</button><button type="button" class="slot-btn" data-slot="13:00">13:00</button><button type="button" class="slot-btn" data-slot="14:30">14:30</button><button type="button" class="slot-btn" data-slot="16:00">16:00</button><button type="button" class="slot-btn" data-slot="17:15">17:15</button></div>
+          <div class="f-row">
+            <input id="bDate" type="date" />
+            <input id="bCar" type="text" placeholder="Mașină (ex: VW Golf 7 / B-99-XYZ)" />
+            <input id="bName" type="text" placeholder="Numele tău" />
+          </div>
         </div>
       </div>
-      <div class="est-summary">
-        <div>
-          <span class="est-group-lbl mono">Estimare orientativă</span>
-          <div class="est-total" id="estTotal">~170 RON</div>
-          <div class="est-meta mono" id="estDesc">R16 · Schimb + echilibrare</div>
+
+      <aside class="receipt">
+        <div class="mono" style="color:var(--acc); font-size:0.76rem; letter-spacing:0.12em;">REZUMAT PROGRAMARE</div>
+        <div class="r-list" id="rList"></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
+          <span class="mono" style="font-size:0.78rem; color:var(--muted);">TOTAL ORIENTATIV</span>
+          <span class="mono" style="font-size:0.78rem; color:var(--muted);" id="rDur">~30 min</span>
         </div>
-        <button type="button" id="sendEstBtn" class="btn btn-acc" style="width:100%;">TRIMITE ESTIMAREA PE WHATSAPP</button>
-      </div>
-    </div>
-
-    <div style="height:64px;"></div>
-
-    <div class="sec-label mono">03 // COORDONATE & LOCAȚIE</div>
-    <div class="loc-grid">
-      <div class="loc-cell"><small class="mono">ADRESĂ</small><strong>Șos. Uverturii nr. 108, Sector 6, București</strong></div>
-      <div class="loc-cell"><small class="mono">TELEFON / WHATSAPP</small><strong><a href="tel:+40726175318" style="color:var(--accent);">0726 175 318</a></strong></div>
-      <div class="loc-cell"><small class="mono">NAVIGAȚIE</small><a href="https://www.google.com/maps/search/?api=1&query=Soseaua+Uverturii+108+Sector+6+Bucuresti" target="_blank" rel="noopener" style="text-decoration:underline; font-weight:700;">Deschide în Google Maps →</a></div>
+        <div class="r-total" id="rTotal">190 RON</div>
+        <div class="mono" style="font-size:0.78rem; color:var(--muted); margin:10px 0 18px;" id="rWhen">Slot: 11:30</div>
+        <div style="display:grid; gap:10px;">
+          <button type="button" id="waConfirm" class="btn btn-acc" style="width:100%;">CONFIRMĂ PE WHATSAPP</button>
+          <button type="button" id="icsBtn" class="btn btn-dark" style="width:100%;">DESCARCĂ INVITAȚIE CALENDAR (.ICS)</button>
+        </div>
+      </aside>
     </div>
   </main>
 
   <footer class="mono">Rusu Cars · Șos. Uverturii nr. 108, Sector 6, București · 0726 175 318</footer>
 
-  <div class="mob-bar">
-    <a href="tel:+40726175318" style="background:var(--accent); color:var(--accent-t);">SUNĂ ACUM</a>
-    <a href="https://wa.me/40726175318?text=Bun%C4%83%20ziua%21%20A%C8%99%20dori%20o%20programare%20la%20Rusu%20Cars." target="_blank" rel="noopener" style="background:#16a34a; color:#fff;">WHATSAPP</a>
-  </div>
-
   <script>
     (function() {
-      var basePrice = 170, delta = 0, sizeLbl = 'R16', srvLbl = 'Schimb + echilibrare (4 roți)';
-      var curr = 'RON';
-      function upd() {
-        var total = Math.max(30, basePrice + delta);
-        document.getElementById('estTotal').textContent = '~' + total + ' ' + curr;
-        document.getElementById('estDesc').textContent = sizeLbl + ' · ' + srvLbl;
+      var curr = 'RON', sizeAdd = 20, sizeLbl = 'R16', slot = '11:30';
+      var dateEl = document.getElementById('bDate');
+      var tomorrow = new Date(Date.now() + 86400000);
+      dateEl.value = tomorrow.toISOString().slice(0, 10);
+
+      function getState() {
+        var items = [], total = 0, mins = 0, hasTire = false;
+        document.querySelectorAll('.srv-cb:checked').forEach(function(cb) {
+          var p = Number(cb.dataset.price), m = Number(cb.dataset.min);
+          if (cb.dataset.id === 'schimb') { p += sizeAdd; hasTire = true; }
+          items.push({ title: cb.dataset.title + (cb.dataset.id === 'schimb' ? ' (' + sizeLbl + ')' : ''), price: p });
+          total += p; mins += m;
+        });
+        return { items: items, total: total, mins: mins, hasTire: hasTire };
       }
-      document.querySelectorAll('#sizeChips .chip').forEach(function(b) {
+
+      function render() {
+        var st = getState();
+        var list = document.getElementById('rList');
+        list.innerHTML = st.items.length
+          ? st.items.map(function(i) { return '<div class="r-line"><span>' + i.title + '</span><span class="mono">' + i.price + ' ' + curr + '</span></div>'; }).join('')
+          : '<div style="color:var(--muted);">Selectează cel puțin un serviciu</div>';
+        document.getElementById('rTotal').textContent = st.total + ' ' + curr;
+        document.getElementById('rDur').textContent = '~' + st.mins + ' min';
+        document.getElementById('rWhen').textContent = 'Programare: ' + dateEl.value + ' la ' + slot;
+      }
+
+      document.querySelectorAll('.srv-cb').forEach(function(cb) { cb.addEventListener('change', render); });
+      dateEl.addEventListener('change', render);
+      document.querySelectorAll('.sz-btn').forEach(function(b) {
         b.addEventListener('click', function() {
-          document.querySelectorAll('#sizeChips .chip').forEach(function(x){x.classList.remove('active');});
-          b.classList.add('active');
-          basePrice = Number(b.dataset.price);
-          sizeLbl = b.dataset.label;
-          upd();
+          document.querySelectorAll('.sz-btn').forEach(function(x){x.classList.remove('active');});
+          b.classList.add('active'); sizeAdd = Number(b.dataset.add); sizeLbl = b.dataset.lbl; render();
         });
       });
-      document.querySelectorAll('#srvChips .chip-srv').forEach(function(b) {
+      document.querySelectorAll('.slot-btn').forEach(function(b) {
         b.addEventListener('click', function() {
-          document.querySelectorAll('#srvChips .chip-srv').forEach(function(x){x.classList.remove('active');});
-          b.classList.add('active');
-          delta = Number(b.dataset.delta);
-          srvLbl = b.dataset.label;
-          upd();
+          document.querySelectorAll('.slot-btn').forEach(function(x){x.classList.remove('active');});
+          b.classList.add('active'); slot = b.dataset.slot; render();
         });
       });
-      document.getElementById('sendEstBtn').addEventListener('click', function() {
-        var total = Math.max(30, basePrice + delta);
-        var msg = 'Bună ziua! Aș dori o programare la Rusu Cars. Estimare site: ' + sizeLbl + ' — ' + srvLbl + ' (~' + total + ' ' + curr + ').';
+
+      document.getElementById('waConfirm').addEventListener('click', function() {
+        var st = getState();
+        var car = document.getElementById('bCar').value.trim() || 'Autoturism';
+        var who = document.getElementById('bName').value.trim() || 'Client';
+        var lines = st.items.map(function(i){ return '- ' + i.title + ' (' + i.price + ' ' + curr + ')'; }).join('\n');
+        var msg = 'Programare Rusu Cars:\nClient: ' + who + ' | Mașină: ' + car + '\nData: ' + dateEl.value + ' la ' + slot + '\nServicii:\n' + lines + '\nTotal orientativ: ' + st.total + ' ' + curr;
         window.open('https://wa.me/40726175318?text=' + encodeURIComponent(msg), '_blank', 'noopener');
       });
-      upd();
+
+      document.getElementById('icsBtn').addEventListener('click', function() {
+        var st = getState();
+        var d = dateEl.value.replace(/-/g, '');
+        var hm = slot.replace(':', '') + '00';
+        var ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:' + d + 'T' + hm,'SUMMARY:Programare Rusu Cars (' + st.total + ' ' + curr + ')','LOCATION:Șos. Uverturii nr. 108, Sector 6, București','DESCRIPTION:' + st.items.map(function(i){return i.title;}).join(', '),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'}));
+        a.download = 'programare-rusu-cars.ics';
+        a.click();
+      });
+      render();
     })();
   </script>
 </body>

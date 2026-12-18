@@ -4,128 +4,138 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crown &amp; Blade Barbershop — Classic Cuts, Skin Fades &amp; Beard Grooming | Chicago, IL</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root { --bg:#0d0b09; --card:#15120e; --bone:#ede5d8; --muted:#a69b8a; --brass:#cfa752; --line:rgba(207,167,82,0.28); }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Inter', system-ui, sans-serif; background:var(--bg); color:var(--bone); line-height:1.6; }
+    body { font-family:'Inter', system-ui, sans-serif; background:var(--bg); color:var(--bone); line-height:1.55; }
     h1,h2,h3,.serif { font-family:'Cormorant Garamond', Georgia, serif; }
     a { color:inherit; text-decoration:none; }
 
-    /* Full-bleed magazine cover hero */
     .cover {
-      position:relative; min-height:84vh; display:grid; place-items:center; text-align:center; padding:48px 22px;
-      background: linear-gradient(180deg, rgba(13,11,9,0.58) 0%, rgba(13,11,9,0.92) 100%), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1400&q=85') center/cover no-repeat;
-      border-bottom: 1px solid var(--line);
+      min-height:68vh; display:grid; place-items:center; text-align:center; padding:44px 22px;
+      background:linear-gradient(180deg, rgba(13,11,9,0.58), rgba(13,11,9,0.95)), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1400&q=85') center/cover no-repeat;
+      border-bottom:1px solid var(--line);
     }
-    .cover-frame {
-      max-width:740px; width:100%; border:1px solid var(--line); padding:44px 28px;
-      outline:1px solid rgba(207,167,82,0.12); outline-offset:8px; background:rgba(13,11,9,0.55); backdrop-filter:blur(6px);
-    }
-    .eyebrow { color:var(--brass); font-size:0.76rem; letter-spacing:0.24em; text-transform:uppercase; margin-bottom:14px; display:block; }
-    h1 { font-size:clamp(2.8rem, 7vw, 4.8rem); font-weight:600; line-height:0.98; letter-spacing:0.01em; margin-bottom:16px; }
-    .sub { color:var(--muted); max-width:520px; margin:0 auto 28px; font-size:0.98rem; }
-    .cta { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
-    .btn { padding:13px 26px; font-size:0.82rem; letter-spacing:0.14em; text-transform:uppercase; font-weight:600; border:1px solid var(--brass); cursor:pointer; }
+    .frame { max-width:720px; width:100%; border:1px solid var(--line); padding:38px 26px; outline:1px solid rgba(207,167,82,0.12); outline-offset:8px; background:rgba(13,11,9,0.58); }
+    h1 { font-size:clamp(2.8rem, 7vw, 4.6rem); font-weight:600; line-height:0.98; margin:12px 0 14px; }
+    .wrap { max-width:980px; margin:0 auto; padding:54px 22px 80px; }
+    .book-grid { display:grid; grid-template-columns:1fr; gap:26px; align-items:start; }
+    .panel { border:1px solid var(--line); background:var(--card); padding:26px; margin-bottom:18px; }
+    .step-lbl { color:var(--brass); font-size:0.74rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:14px; display:block; }
+    .b-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; }
+    .b-opt { background:var(--bg); color:var(--bone); border:1px solid var(--line); padding:14px; text-align:left; cursor:pointer; }
+    .b-opt strong { display:block; font-size:0.92rem; }
+    .b-opt small { color:var(--muted); font-size:0.78rem; }
+    .b-opt.active { border-color:var(--brass); background:rgba(207,167,82,0.14); }
+
+    .m-row { display:flex; align-items:baseline; gap:10px; padding:12px 0; cursor:pointer; }
+    .m-row input { accent-color:var(--brass); width:16px; height:16px; }
+    .m-n { font-family:'Cormorant Garamond', serif; font-size:1.28rem; }
+    .m-n small { font-family:'Inter', sans-serif; font-size:0.76rem; color:var(--muted); }
+    .m-d { flex:1; border-bottom:1px dotted var(--line); }
+    .m-p { color:var(--brass); font-weight:600; font-size:0.9rem; white-space:nowrap; }
+
+    .slots { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 14px; }
+    .s-opt { background:var(--bg); color:var(--bone); border:1px solid var(--line); padding:8px 13px; cursor:pointer; font-size:0.84rem; }
+    .s-opt.active { background:var(--brass); color:#0d0b09; font-weight:700; }
+    input[type="text"], input[type="date"] { width:100%; background:var(--bg); color:var(--bone); border:1px solid var(--line); padding:11px 13px; font-family:inherit; }
+
+    .ticket { border:1px solid var(--brass); background:#110f0c; padding:28px; position:sticky; top:20px; }
+    .btn { display:inline-block; width:100%; text-align:center; padding:13px 20px; font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase; font-weight:700; border:1px solid var(--brass); cursor:pointer; }
     .btn-brass { background:var(--brass); color:#0d0b09; }
-    .btn-ghost { background:transparent; color:var(--bone); }
+    .btn-ghost { background:transparent; color:var(--bone); margin-top:10px; }
 
-    .wrap { max-width:860px; margin:0 auto; padding:72px 22px; }
-    .quote { text-align:center; font-size:clamp(1.6rem, 3.6vw, 2.3rem); font-style:italic; color:var(--brass); margin-bottom:64px; line-height:1.3; }
-
-    .menu-box { border:1px solid var(--line); background:var(--card); padding:36px 28px; }
-    .menu-box h2 { text-align:center; font-size:2.3rem; margin-bottom:28px; letter-spacing:0.04em; }
-    .m-item { margin-bottom:22px; }
-    .m-item:last-child { margin-bottom:0; }
-    .m-top { display:flex; align-items:baseline; gap:10px; }
-    .m-name { font-family:'Cormorant Garamond', serif; font-size:1.35rem; font-weight:600; }
-    .m-dots { flex:1; border-bottom:1px dotted var(--line); }
-    .m-price { color:var(--brass); font-weight:600; font-size:0.95rem; letter-spacing:0.06em; }
-    .m-desc { color:var(--muted); font-size:0.86rem; margin-top:2px; }
-
-    .reserve { margin-top:52px; border:1px solid var(--line); padding:32px; display:grid; gap:12px; background:var(--card); }
-    .reserve h2 { font-size:2rem; text-align:center; margin-bottom:8px; }
-    input, select { width:100%; background:var(--bg); color:var(--bone); border:1px solid var(--line); padding:12px 14px; font-family:inherit; font-size:0.92rem; }
-    footer { border-top:1px solid var(--line); padding:28px 20px 80px; text-align:center; color:var(--muted); font-size:0.8rem; letter-spacing:0.08em; }
-    .mob { position:fixed; bottom:0; left:0; right:0; display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); z-index:60; }
-    .mob a { padding:14px; text-align:center; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; }
-    @media (min-width:780px) { .mob { display:none; } footer { padding-bottom:32px; } }
+    @media (min-width:860px) { .book-grid { grid-template-columns:1.3fr 0.7fr; } }
   </style>
 </head>
 <body>
   <section class="cover">
-    <div class="cover-frame">
-      <span class="eyebrow">1425 N Damen Ave, Chicago, IL</span>
+    <div class="frame">
+      <div style="color:var(--brass); font-size:0.74rem; letter-spacing:0.24em; text-transform:uppercase;">1425 N Damen Ave, Chicago, IL</div>
       <h1>Crown &amp; Blade Barbershop</h1>
-      <p class="sub">Walk in or reserve your chair in 30 seconds on WhatsApp — zero booking app fees.</p>
-      <div class="cta">
-        <a class="btn btn-brass" href="https://wa.me/13125550165?text=Hi%21%20I%27d%20like%20to%20book%20a%20chair%20at%20Crown%20%26%20Blade%20Barbershop." target="_blank" rel="noopener">Reserve Your Chair on WhatsApp</a>
-        <a class="btn btn-ghost" href="tel:+13125550165">Call · (312) 555-0165</a>
-      </div>
+      <p style="color:var(--muted); max-width:500px; margin:0 auto 22px;">Walk in or reserve your chair in 30 seconds on WhatsApp — zero booking app fees.</p>
+      <a class="btn btn-brass" style="width:auto;" href="#rezervare">Rezervă Scaunul Online ↓</a>
     </div>
   </section>
 
-  <main class="wrap">
-    <div class="quote serif">“Good craft is never rushed. Clean lines, sharp fades, zero gimmicks.”</div>
-
-    <div class="menu-box">
-      <h2>Service Menu</h2>
-        <div class="m-item">
-          <div class="m-top">
-            <span class="m-name">Signature Cut &amp; Skin Fade</span>
-            <span class="m-dots"></span>
-            <span class="m-price">$45</span>
-          </div>
-          <div class="m-desc">Consultation, precision cut, hot rinse &amp; finish</div>
-        </div>        <div class="m-item">
-          <div class="m-top">
-            <span class="m-name">Beard Sculpt &amp; Hot Towel</span>
-            <span class="m-dots"></span>
-            <span class="m-price">$30</span>
-          </div>
-          <div class="m-desc">Straight-razor lineup, steam towel &amp; conditioning oil</div>
-        </div>        <div class="m-item">
-          <div class="m-top">
-            <span class="m-name">The Full Gentleman Package</span>
-            <span class="m-dots"></span>
-            <span class="m-price">$68</span>
-          </div>
-          <div class="m-desc">Haircut, beard sculpt, hot towel &amp; scalp massage</div>
-        </div>        <div class="m-item">
-          <div class="m-top">
-            <span class="m-name">Express Edge-Up</span>
-            <span class="m-dots"></span>
-            <span class="m-price">$20</span>
-          </div>
-          <div class="m-desc">Clean neckline &amp; temple lineup between cuts</div>
+  <main class="wrap" id="rezervare">
+    <div class="book-grid">
+      <div>
+        <div class="panel">
+          <span class="step-lbl">01 · Alege Frizerul</span>
+          <div class="b-grid"><button type="button" class="b-opt active" data-b="First Available"><strong>First Available</strong><small>Earliest chair</small></button><button type="button" class="b-opt" data-b="Master Barber"><strong>Master Barber</strong><small>10+ yrs craft</small></button><button type="button" class="b-opt" data-b="Senior Barber"><strong>Senior Barber</strong><small>Skin Fade specialist</small></button></div>
         </div>
-    </div>
-
-    <form id="bForm" class="reserve">
-      <h2>Reserve a Chair</h2>
-      <input id="bName" type="text" placeholder="Nume / Name" required />
-      <input id="bWhen" type="text" placeholder="e.g. Friday after 5 PM" required />
-      <select id="bSrv"><option>Haircut / Skin Fade</option><option>Beard Trim &amp; Hot Towel</option><option>Full Cut + Beard Package</option><option>Express Lineup</option></select>
-      <button type="submit" class="btn btn-brass" style="width:100%;">Reserve Your Chair on WhatsApp</button>
-      <div style="text-align:center; margin-top:8px; font-size:0.84rem; color:var(--muted);">
-        1425 N Damen Ave, Chicago, IL · <a href="https://www.google.com/maps/search/?api=1&query=1425+N+Damen+Ave+Chicago+IL" target="_blank" rel="noopener" style="color:var(--brass); text-decoration:underline;">Google Maps</a>
+        <div class="panel">
+          <span class="step-lbl">02 · Alege Serviciile</span>
+          <label class="m-row"><input type="checkbox" class="m-cb" data-t="Signature Cut &amp; Skin Fade" data-p="45" data-m="40" checked /><span class="m-n">Signature Cut &amp; Skin Fade <small>(40 min)</small></span><span class="m-d"></span><span class="m-p">45 USD</span></label><label class="m-row"><input type="checkbox" class="m-cb" data-t="Beard Sculpt &amp; Hot Towel" data-p="30" data-m="25"  /><span class="m-n">Beard Sculpt &amp; Hot Towel <small>(25 min)</small></span><span class="m-d"></span><span class="m-p">30 USD</span></label><label class="m-row"><input type="checkbox" class="m-cb" data-t="Full Gentleman Package" data-p="68" data-m="60"  /><span class="m-n">Full Gentleman Package <small>(60 min)</small></span><span class="m-d"></span><span class="m-p">68 USD</span></label><label class="m-row"><input type="checkbox" class="m-cb" data-t="Wash, Scalp Massage &amp; Finish" data-p="18" data-m="15"  /><span class="m-n">Wash, Scalp Massage &amp; Finish <small>(15 min)</small></span><span class="m-d"></span><span class="m-p">18 USD</span></label>
+        </div>
+        <div class="panel">
+          <span class="step-lbl">03 · Data, Ora &amp; Numele Tău</span>
+          <div class="slots"><button type="button" class="s-opt" data-s="10:30">10:30</button><button type="button" class="s-opt" data-s="12:00">12:00</button><button type="button" class="s-opt" data-s="13:30">13:30</button><button type="button" class="s-opt active" data-s="15:00">15:00</button><button type="button" class="s-opt" data-s="16:30">16:30</button><button type="button" class="s-opt" data-s="18:00">18:00</button><button type="button" class="s-opt" data-s="19:00">19:00</button></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <input id="cDate" type="date" />
+            <input id="cName" type="text" placeholder="Numele tău" />
+          </div>
+        </div>
       </div>
-    </form>
+
+      <aside class="ticket">
+        <span class="step-lbl">Bilet Rezervare</span>
+        <div id="tBarber" style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;"></div>
+        <div id="tItems" style="border-top:1px dotted var(--line); border-bottom:1px dotted var(--line); padding:12px 0; margin:12px 0; font-size:0.88rem; display:grid; gap:6px;"></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px;">
+          <span id="tDur" style="color:var(--muted); font-size:0.84rem;"></span>
+          <span id="tTot" class="serif" style="font-size:2.4rem; color:var(--brass);"></span>
+        </div>
+        <div id="tWhen" style="font-size:0.84rem; color:var(--muted); margin-bottom:16px;"></div>
+        <button type="button" id="waGo" class="btn btn-brass">Confirmă pe WhatsApp</button>
+        <button type="button" id="icsGo" class="btn btn-ghost">Adaugă în Calendar (.ICS)</button>
+        <div style="text-align:center; margin-top:14px; font-size:0.8rem; color:var(--muted);">
+          <a href="https://www.google.com/maps/search/?api=1&query=1425+N+Damen+Ave+Chicago+IL" target="_blank" rel="noopener" style="color:var(--brass); text-decoration:underline;">Vezi pe Google Maps</a> · (312) 555-0165
+        </div>
+      </aside>
+    </div>
   </main>
 
-  <footer>CROWN &AMP; BLADE BARBERSHOP · CHICAGO, IL · (312) 555-0165</footer>
-  <div class="mob">
-    <a href="tel:+13125550165" style="background:var(--bg); color:var(--bone);">TELEFON</a>
-    <a href="https://wa.me/13125550165?text=Hi%21%20I%27d%20like%20to%20book%20a%20chair%20at%20Crown%20%26%20Blade%20Barbershop." target="_blank" rel="noopener" style="background:var(--brass); color:#0d0b09;">WHATSAPP</a>
-  </div>
   <script>
-    document.getElementById('bForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      var msg = 'Hi! I'd like to book a chair at Crown & Blade Barbershop. ' + document.getElementById('bName').value + ' — ' + document.getElementById('bSrv').value + ' (' + document.getElementById('bWhen').value + ').';
-      window.open('https://wa.me/13125550165?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    });
+    (function() {
+      var curr = 'USD', barber = 'First Available', slot = '15:00';
+      var dEl = document.getElementById('cDate');
+      dEl.value = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+
+      function state() {
+        var items = [], tot = 0, mins = 0;
+        document.querySelectorAll('.m-cb:checked').forEach(function(c) {
+          items.push({ t: c.dataset.t, p: Number(c.dataset.p) });
+          tot += Number(c.dataset.p); mins += Number(c.dataset.m);
+        });
+        return { items: items, tot: tot, mins: mins };
+      }
+      function draw() {
+        var st = state();
+        document.getElementById('tBarber').textContent = 'Frizer: ' + barber;
+        document.getElementById('tItems').innerHTML = st.items.map(function(i){ return '<div style="display:flex;justify-content:space-between;"><span>'+i.t+'</span><span>'+i.p+' '+curr+'</span></div>'; }).join('') || 'Selectează un serviciu';
+        document.getElementById('tDur').textContent = 'Durată: ~' + st.mins + ' min';
+        document.getElementById('tTot').textContent = st.tot + ' ' + curr;
+        document.getElementById('tWhen').textContent = dEl.value + ' · ora ' + slot;
+      }
+      document.querySelectorAll('.b-opt').forEach(function(b){ b.addEventListener('click', function(){ document.querySelectorAll('.b-opt').forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); barber = b.dataset.b; draw(); }); });
+      document.querySelectorAll('.s-opt').forEach(function(b){ b.addEventListener('click', function(){ document.querySelectorAll('.s-opt').forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); slot = b.dataset.s; draw(); }); });
+      document.querySelectorAll('.m-cb').forEach(function(c){ c.addEventListener('change', draw); });
+      dEl.addEventListener('change', draw);
+      document.getElementById('waGo').addEventListener('click', function() {
+        var st = state(), who = document.getElementById('cName').value.trim() || 'Client';
+        var msg = 'Rezervare Crown & Blade Barbershop: ' + who + ' | Frizer: ' + barber + ' | ' + dEl.value + ' ora ' + slot + ' | Servicii: ' + st.items.map(function(i){return i.t;}).join(', ') + ' (' + st.tot + ' ' + curr + ')';
+        window.open('https://wa.me/13125550165?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      });
+      document.getElementById('icsGo').addEventListener('click', function() {
+        var st = state(), d = dEl.value.replace(/-/g,''), hm = slot.replace(':','')+'00';
+        var ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:'+d+'T'+hm,'SUMMARY:Crown & Blade Barbershop — '+barber,'LOCATION:1425 N Damen Ave, Chicago, IL','DESCRIPTION:'+st.items.map(function(i){return i.t;}).join(', '),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); a.download = 'rezervare-barbershop.ics'; a.click();
+      });
+      draw();
+    })();
   </script>
 </body>
 </html>

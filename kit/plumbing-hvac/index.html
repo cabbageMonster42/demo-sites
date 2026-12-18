@@ -4,131 +4,154 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ClearFlow Plumbing &amp; HVAC — 24/7 Emergency Plumbing &amp; Heating | Denver, CO</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #f4f7fb; --white: #ffffff; --ink: #0c192c; --muted: #4b5e78;
-      --cobalt: #1d4ed8; --orange: #ea580c; --line: #cfdbe9;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg:#f4f7fb; --white:#ffffff; --ink:#0c192c; --muted:#4b5e78; --cobalt:#1d4ed8; --orange:#ea580c; --line:#cbd5e1; }
+    * { box-sizing:border-box; margin:0; padding:0; }
     body {
-      font-family: 'Inter', system-ui, sans-serif; color: var(--ink); line-height: 1.55;
-      background-color: var(--bg);
-      background-image: linear-gradient(to right, rgba(29,78,216,0.05) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(29,78,216,0.05) 1px, transparent 1px);
-      background-size: 28px 28px;
+      font-family:'Inter', system-ui, sans-serif; color:var(--ink); line-height:1.55;
+      background-color:var(--bg);
+      background-image:linear-gradient(to right, rgba(29,78,216,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(29,78,216,0.05) 1px, transparent 1px);
+      background-size:28px 28px;
     }
-    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+    h1,h2,h3 { font-family:'Space Grotesk', sans-serif; }
+    .mono { font-family:'JetBrains Mono', monospace; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { max-width:1120px; margin:0 auto; padding:0 22px; }
 
-    header { background: var(--ink); color: #fff; border-bottom: 3px solid var(--cobalt); }
-    .nav { height: 66px; display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; }
-    .nav-tel { background: var(--orange); color: #fff; padding: 8px 14px; font-weight: 700; font-size: 0.84rem; }
+    header { background:var(--ink); color:#fff; border-bottom:3px solid var(--cobalt); }
+    .nav { height:66px; display:flex; justify-content:space-between; align-items:center; }
+    .nav-tel { background:var(--orange); color:#fff; padding:8px 14px; font-weight:700; font-size:0.84rem; }
 
-    .hero { padding: 54px 0 48px; }
-    .hero-card {
-      background: var(--white); border: 2px solid var(--ink); padding: 34px;
-      box-shadow: 8px 8px 0 var(--cobalt);
-    }
-    .mode-switch { display: inline-flex; border: 2px solid var(--ink); margin-bottom: 22px; }
-    .mbtn {
-      border: none; background: var(--white); color: var(--ink); padding: 10px 16px;
-      font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.78rem; cursor: pointer;
-    }
-    .mbtn.active-em { background: var(--orange); color: #fff; }
-    .mbtn.active-sc { background: var(--cobalt); color: #fff; }
-    h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); line-height: 1.06; letter-spacing: -0.025em; margin-bottom: 14px; max-width: 780px; }
-    .mode-banner {
-      background: #fff7ed; border-left: 4px solid var(--orange); padding: 14px 16px;
-      font-size: 0.94rem; color: var(--ink); margin-bottom: 24px; max-width: 680px;
-    }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px;
-      font-weight: 700; font-size: 0.88rem; border: 2px solid var(--ink); cursor: pointer;
-    }
-    .btn-or { background: var(--orange); color: #fff; border-color: var(--orange); }
-    .btn-co { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
-    .btn-wh { background: #fff; color: var(--ink); }
+    .hero { padding:46px 0 36px; }
+    .hero-card { background:var(--white); border:2px solid var(--ink); padding:32px; box-shadow:8px 8px 0 var(--cobalt); }
+    h1 { font-size:clamp(1.9rem, 4.5vw, 3rem); line-height:1.08; margin:10px 0 12px; max-width:780px; }
+    .hero-card p { color:var(--muted); max-width:640px; margin-bottom:22px; }
 
-    section { padding: 48px 0; }
-    .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px; }
-    .spec-card { background: var(--white); border: 1.5px solid var(--ink); padding: 22px; }
-    .code { color: var(--cobalt); font-size: 0.78rem; margin-bottom: 8px; }
-    .spec-card h3 { font-size: 1.1rem; margin-bottom: 6px; }
-    .spec-card p { color: var(--muted); font-size: 0.9rem; }
+    .grid { display:grid; grid-template-columns:1fr; gap:24px; padding-bottom:64px; align-items:start; }
+    .box { background:var(--white); border:2px solid var(--ink); padding:26px; }
+    .j-row { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid var(--line); }
+    .j-lbl { display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:600; font-size:0.94rem; }
+    .j-lbl input { width:18px; height:18px; accent-color:var(--cobalt); }
 
-    .table-box { background: var(--white); border: 2px solid var(--ink); }
-    .trow { display: grid; grid-template-columns: 90px 1fr auto; gap: 14px; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); }
-    .trow:last-child { border-bottom: none; }
-    .tcode { font-size: 0.76rem; color: var(--cobalt); }
-    .tval { color: var(--orange); font-size: 0.92rem; }
+    .ctrl { display:grid; gap:12px; margin-top:18px; padding-top:16px; border-top:1px dashed var(--line); }
+    .ctrl input[type="range"] { width:100%; accent-color:var(--cobalt); }
+    .ctrl input[type="text"] { width:100%; padding:10px 12px; border:1.5px solid var(--ink); font-family:inherit; }
 
-    footer { background: var(--ink); color: #94a3b8; padding: 28px 20px 80px; text-align: center; font-size: 0.82rem; margin-top: 36px; }
-    .mob { position: fixed; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; z-index: 60; }
-    .mob a { padding: 14px; text-align: center; font-weight: 800; font-size: 0.82rem; color: #fff; }
-    @media (min-width: 780px) { .mob { display: none; } footer { padding-bottom: 30px; } }
+    .deviz { background:var(--white); border:2px solid var(--ink); padding:26px; box-shadow:6px 6px 0 var(--orange); position:sticky; top:20px; }
+    .d-lines { border-top:1px dashed var(--ink); border-bottom:1px dashed var(--ink); padding:14px 0; margin:14px 0; display:grid; gap:8px; font-size:0.88rem; }
+    .d-line { display:flex; justify-content:space-between; gap:10px; }
+    .d-tot { font-family:'Space Grotesk', sans-serif; font-size:2.6rem; font-weight:700; color:var(--cobalt); line-height:1; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:13px 18px; font-weight:700; font-size:0.84rem; border:2px solid var(--ink); cursor:pointer; }
+    .btn-or { background:var(--orange); color:#fff; border-color:var(--orange); }
+    .btn-co { background:var(--cobalt); color:#fff; border-color:var(--cobalt); }
+    .btn-wh { background:#fff; color:var(--ink); }
+
+    @media (min-width:860px) { .grid { grid-template-columns:1.25fr 0.75fr; } }
+    @media print { header, .no-print { display:none !important; } body { background:#fff; } .deviz { box-shadow:none; } }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <div class="brand">ClearFlow Plumbing &amp; HVAC <span class="mono" style="font-size:0.75rem; color:#93c5fd; margin-left:8px;">Denver, CO</span></div>
+      <div><strong>ClearFlow Plumbing &amp; HVAC</strong> <span class="mono" style="font-size:0.74rem; color:#93c5fd; margin-left:8px;">Denver, CO</span></div>
       <a class="nav-tel mono" href="tel:+13035550172">(303) 555-0172</a>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero">
+    <section class="hero no-print">
       <div class="hero-card">
-        <div class="mode-switch">
-          <button type="button" class="mbtn active-em" id="btnEm">EMERGENCY DISPATCH</button>
-          <button type="button" class="mbtn" id="btnSc">SCHEDULED INSTALL</button>
-        </div>
+        <div class="mono" style="color:var(--cobalt); font-size:0.76rem; font-weight:700;">// 24/7 EMERGENCY PLUMBING &AMP; HEATING · 2940 LARIMER ST, DENVER, CO</div>
         <h1>Licensed Plumbing, Boilers &amp; AC Repair — Upfront Pricing, Same-Day Dispatch.</h1>
-        <div class="mode-banner" id="modeBanner">Active leak, burst pipe, or dead water heater? Call directly or text a photo on WhatsApp for priority dispatch.</div>
-        <div class="btn-row">
-          <a class="btn btn-or" id="primaryCta" href="tel:+13035550172">CALL DIRECT: (303) 555-0172</a>
-          <a class="btn btn-co" href="https://wa.me/13035550172?text=Hi%21%20I%20need%20plumbing/HVAC%20help%20from%20ClearFlow%20Plumbing%20%26%20HVAC." target="_blank" rel="noopener">SEND PHOTO ON WHATSAPP</a>
+        <p>Leak repair, water heaters, AC installs, and drain clearing across Greater Denver with zero hidden fees.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a class="btn btn-or" href="tel:+13035550172">SUNĂ DIRECT: (303) 555-0172</a>
           <a class="btn btn-wh" href="https://www.google.com/maps/search/?api=1&query=2940+Larimer+St+Denver+CO" target="_blank" rel="noopener">GOOGLE MAPS →</a>
         </div>
       </div>
     </section>
 
-    <section>
-      <div class="mono" style="color:var(--cobalt); font-size:0.78rem; margin-bottom:8px;">// 24/7 EMERGENCY PLUMBING &AMP; HEATING</div>
-      <div class="spec-grid"><div class="spec-card"><div class="mono code">01</div><h3>Emergency Leak Repair</h3><p>Fast response for burst pipes, shut-off valves, and water damage prevention.</p></div><div class="spec-card"><div class="mono code">02</div><h3>Water Heaters &amp; Boilers</h3><p>Tank and tankless installation, flushing, and thermostat repairs.</p></div><div class="spec-card"><div class="mono code">03</div><h3>AC &amp; Heating Service</h3><p>Seasonal tune-ups, mini-split installs, and airflow diagnostics.</p></div><div class="spec-card"><div class="mono code">04</div><h3>Upfront Quotes</h3><p>Send a quick photo on WhatsApp for a clear estimate before work starts.</p></div></div>
-    </section>
+    <div class="grid">
+      <div class="box no-print">
+        <div class="mono" style="color:var(--cobalt); font-size:0.76rem; margin-bottom:6px;">01 // INSTANT INTERACTIVE QUOTE BUILDER</div>
+        <h2 style="font-size:1.55rem; margin-bottom:6px;">INSTANT INTERACTIVE QUOTE BUILDER</h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Configure your job below for a transparent itemized estimate. Print as PDF or send directly on WhatsApp.</p>
+                  <div class="j-row">
+            <label class="j-lbl"><input type="checkbox" class="j-cb" data-title="Leak / shut-off valve / trap repair" data-price="110" checked /> <span>Leak / shut-off valve / trap repair</span></label>
+            <strong class="mono">110 USD</strong>
+          </div>          <div class="j-row">
+            <label class="j-lbl"><input type="checkbox" class="j-cb" data-title="Fixture install (faucet / toilet / sink)" data-price="150"  /> <span>Fixture install (faucet / toilet / sink)</span></label>
+            <strong class="mono">150 USD</strong>
+          </div>          <div class="j-row">
+            <label class="j-lbl"><input type="checkbox" class="j-cb" data-title="Radiator / baseboard unit install (each)" data-price="180"  /> <span>Radiator / baseboard unit install (each)</span></label>
+            <strong class="mono">180 USD</strong>
+          </div>          <div class="j-row">
+            <label class="j-lbl"><input type="checkbox" class="j-cb" data-title="Boiler / water heater replacement" data-price="680"  /> <span>Boiler / water heater replacement</span></label>
+            <strong class="mono">680 USD</strong>
+          </div>          <div class="j-row">
+            <label class="j-lbl"><input type="checkbox" class="j-cb" data-title="Manifold / pressure regulator swap" data-price="210"  /> <span>Manifold / pressure regulator swap</span></label>
+            <strong class="mono">210 USD</strong>
+          </div>
+        <div class="ctrl">
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; margin-bottom:4px;">
+              <span>Quantity (fixtures / units)</span><span class="mono" id="qtyVal">1 buc.</span>
+            </div>
+            <input type="range" id="qtyRange" min="1" max="8" value="1" />
+          </div>
+          <label class="j-lbl"><input type="checkbox" id="urgCb" /> <span>Same-day emergency dispatch (+$65 priority fee)</span></label>
+          <input type="text" id="zoneIn" placeholder="e.g. RiNo / 80205" />
+        </div>
+      </div>
 
-    <section>
-      <h2 style="font-size:1.75rem; margin-bottom:18px;">TECHNICAL RATE SHEET</h2>
-      <div class="table-box"><div class="trow"><span class="mono tcode">SPEC-01</span><span class="tdesc">Diagnostic + minor leak / shut-off valve repair</span><strong class="mono tval">from $95</strong></div><div class="trow"><span class="mono tcode">SPEC-02</span><span class="tdesc">Faucet, sink, or toilet installation</span><strong class="mono tval">from $140</strong></div><div class="trow"><span class="mono tcode">SPEC-03</span><span class="tdesc">Water heater flush or replacement</span><strong class="mono tval">from $180</strong></div><div class="trow"><span class="mono tcode">SPEC-04</span><span class="tdesc">Full boiler / AC install &amp; repiping</span><strong class="mono tval">Photo Quote</strong></div></div>
-    </section>
+      <aside class="deviz">
+        <div class="mono" style="font-size:0.74rem; color:var(--orange); font-weight:700;">DEVIZ ESTIMATIV // CLEARFLOW PLUMBING &AMP; HVAC</div>
+        <div style="font-size:0.82rem; color:var(--muted); margin-top:4px;">2940 Larimer St, Denver, CO · Tel: (303) 555-0172</div>
+        <div class="d-lines" id="dLines"></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+          <span class="mono" style="font-size:0.76rem; color:var(--muted);">TOTAL ESTIMAT</span>
+          <span class="d-tot" id="dTot">160 USD</span>
+        </div>
+        <div style="display:grid; gap:10px; margin-top:18px;" class="no-print">
+          <button type="button" id="waBtn" class="btn btn-co" style="width:100%;">SEND QUOTE ON WHATSAPP</button>
+          <button type="button" onclick="window.print()" class="btn btn-wh" style="width:100%;">PRINT / SAVE PDF QUOTE</button>
+        </div>
+      </aside>
+    </div>
   </main>
 
-  <footer class="mono">ClearFlow Plumbing &amp; HVAC · 2940 Larimer St, Denver, CO · (303) 555-0172</footer>
-  <div class="mob">
-    <a href="tel:+13035550172" style="background:var(--orange);">SUNĂ ACUM</a>
-    <a href="https://wa.me/13035550172?text=Hi%21%20I%20need%20plumbing/HVAC%20help%20from%20ClearFlow%20Plumbing%20%26%20HVAC." target="_blank" rel="noopener" style="background:var(--cobalt);">WHATSAPP POZĂ</a>
-  </div>
-
   <script>
-    var btnEm = document.getElementById('btnEm'), btnSc = document.getElementById('btnSc'), banner = document.getElementById('modeBanner');
-    btnEm.addEventListener('click', function() {
-      btnEm.className = 'mbtn active-em'; btnSc.className = 'mbtn';
-      banner.textContent = 'Active leak, burst pipe, or dead water heater? Call directly or text a photo on WhatsApp for priority dispatch.';
-      banner.style.borderLeftColor = '#ea580c'; banner.style.background = '#fff7ed';
-    });
-    btnSc.addEventListener('click', function() {
-      btnSc.className = 'mbtn active-sc'; btnEm.className = 'mbtn';
-      banner.textContent = 'New fixtures, boiler tune-up, or AC install? Get a transparent flat-rate quote before any work begins.';
-      banner.style.borderLeftColor = '#1d4ed8'; banner.style.background = '#eff6ff';
-    });
+    (function() {
+      var curr = 'USD', urgFee = 65;
+      var qtyEl = document.getElementById('qtyRange'), urgEl = document.getElementById('urgCb'), zoneEl = document.getElementById('zoneIn');
+      function calc() {
+        var q = Number(qtyEl.value);
+        document.getElementById('qtyVal').textContent = q + ' buc.';
+        var lines = [], total = 0;
+        document.querySelectorAll('.j-cb:checked').forEach(function(cb) {
+          var p = Number(cb.dataset.price) * q;
+          lines.push({ t: cb.dataset.title + (q > 1 ? ' ×' + q : ''), p: p });
+          total += p;
+        });
+        if (urgEl.checked) { lines.push({ t: 'Intervenție urgență / prioritară', p: urgFee }); total += urgFee; }
+        document.getElementById('dLines').innerHTML = lines.length
+          ? lines.map(function(l){ return '<div class="d-line"><span>' + l.t + '</span><strong class="mono">' + l.p + ' ' + curr + '</strong></div>'; }).join('')
+          : '<div style="color:var(--muted);">Selectează cel puțin o lucrare</div>';
+        document.getElementById('dTot').textContent = total + ' ' + curr;
+        return { lines: lines, total: total };
+      }
+      document.querySelectorAll('.j-cb').forEach(function(c){ c.addEventListener('change', calc); });
+      qtyEl.addEventListener('input', calc); urgEl.addEventListener('change', calc);
+      document.getElementById('waBtn').addEventListener('click', function() {
+        var st = calc();
+        var z = zoneEl.value.trim() || 'Denver, CO';
+        var body = st.lines.map(function(l){ return '- ' + l.t + ': ' + l.p + ' ' + curr; }).join('\n');
+        var msg = 'Deviz ClearFlow Plumbing & HVAC (Zona: ' + z + '):\n' + body + '\nTotal estimat: ' + st.total + ' ' + curr;
+        window.open('https://wa.me/13035550172?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      });
+      calc();
+    })();
   </script>
 </body>
 </html>
